@@ -87,12 +87,12 @@ As a reference-library operator, I need documented periodic-sync, demand-driven 
 ### Functional Requirements
 
 - **REQ-001**: The system MUST define a versioned reference-library schema and release layout covering usable core records, extension records, quarantine records, MANIFEST, checksums, provenance, and validation reports.
-- **REQ-002**: The system MUST build `refdb v1.0.0` from a pinned NCBI input manifest containing animal mitochondrial and plant chloroplast complete-genome candidates.
+- **REQ-002**: The system MUST build `refdb v1.0.0` from a pinned NCBI input manifest containing animal mitochondrial and plant chloroplast complete-genome candidates; the pinned input scope MUST include the version or date snapshot of the taxonomy reference used for normalization, and that taxonomy snapshot MUST be recorded in the MANIFEST.
 - **REQ-003**: Every candidate record MUST carry a stable source identifier, taxonomic metadata, sequence identity, source tier, build provenance, and admission disposition.
 - **REQ-004**: The admission workflow MUST apply four ordered gates: source verification, sequence integrity, contamination/misidentification screening, and gold-standard regression validation.
 - **REQ-005**: The system MUST keep rejected or suspected records in a quarantine product with an explicit reason, failed gate, and supporting evidence; it MUST NOT silently delete them.
 - **REQ-006**: The system MUST maintain separate curated core and extension library products, with explicit rules preventing quarantine records from entering either usable product.
-- **REQ-007**: The source-tier field MUST support at least the approved reference-source ordering and future long-read reference supplementation without implementing a HiFi channel in v1.
+- **REQ-007**: The source-tier field MUST use a controlled vocabulary containing at least `REFSEQ_COMPLETE` (usable in v1), `SRA_ASSEMBLED` (reserved; not produced by F1a), and `LONGREAD_CURATED` (reserved; not produced by F1a), while supporting future long-read reference supplementation without implementing a HiFi channel in v1.
 - **REQ-008**: The system MUST map the approved pharmacopoeia-origin taxon list to reference coverage and produce a gap report distinguishing covered, missing, and unresolved taxa.
 - **REQ-009**: The system MUST export approved barcode-region slices as a separately identified product without changing the primary full-genome records.
 - **REQ-010**: The system MUST generate a CI-sized mini library from approved mini inputs and document its relationship to the full release.
@@ -113,7 +113,7 @@ As a reference-library operator, I need documented periodic-sync, demand-driven 
 - **Gate Result**: The evidence-backed result of one admission or regression gate.
 - **Coverage Gap**: A pharmacopoeia-origin taxon that is missing or unresolved in the usable reference products.
 - **Mini Library**: A small approved reference product for CI and test-profile execution.
-- **Diagnostic Pair**: An Owner-approved pair used for regression discrimination; automatic discovery is out of scope for F1a.
+- **Diagnostic Pair**: An Owner-approved pair used for regression discrimination. In F1a, a pair is “distinguishable” when a whole-sequence comparison of the two reference record(s) identifies at least one fixed difference site (SNP or indel); diagnostic-locus curation, assay-region restrictions, and quantitative discrimination margins are out of scope for F1a and belong to F1c/F4.
 
 ## Success Criteria
 
@@ -131,8 +131,9 @@ As a reference-library operator, I need documented periodic-sync, demand-driven 
 ## Assumptions
 
 - The Owner will provide or approve the initial diagnostic-pair list before Gate S.
+- Each Owner-approved diagnostic pair will include at least one published evidence source supporting its expected distinction.
 - The Owner will provide or approve the pharmacopoeia-origin taxon mapping used for the first gap report.
-- NCBI records and metadata are accessed through a reproducible, pinned input manifest; credentials and network availability are operational prerequisites.
+- NCBI records and metadata are accessed through a reproducible, pinned input manifest; the manifest includes the NCBI Taxonomy version or date snapshot used for normalization, and credentials and network availability are operational prerequisites.
 - Animal mitochondrial and plant chloroplast references are in scope; plant mitochondrial references remain excluded by the approved Vision and DEC-001a.
 - F1a defines interfaces and source-tier fields for future long-read supplementation but does not implement that channel.
 - The approved Plan will define CI resource limits and the exact mini-library fixture while preserving these scope boundaries.
