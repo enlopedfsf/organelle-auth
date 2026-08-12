@@ -78,3 +78,6 @@
 4. 确认 `Wolfiporia extensa` 与传统名称 *Poria cocos* 的 synonym/accepted-name 保存策略。
 5. 将混伪标记 `Y` 转换为有来源的具体混伪关系或明确降为 `N`；不得把候选标记当作已验证事实。
 6. 该清单只定义 F1a 的候选覆盖范围，不自动生成 F1c 鉴别位点，也不代表鉴定性能已验证。
+7. 现有金标准鉴别对中的 *Ophiocordyceps sinensis* / *Cordyceps militaris*
+   属真菌，不在 F1a 的动物线粒体 + 植物叶绿体范围内；在 Gate P 前必须由
+   Owner 决定移出该回归对，或通过正式 Scope 变更扩大 F1a，不能静默纳入。
