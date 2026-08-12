@@ -4,7 +4,7 @@
 
 **Created**: 2026-08-12
 
-**Status**: Draft — pending Clarify and Gate S
+**Status**: Approved — Gate S passed 2026-08-12
 
 **Input**: User description: Establish a governed organelle-genome reference-library builder and produce the first complete release (`refdb v1.0.0`) for herbal-material authentication.
 

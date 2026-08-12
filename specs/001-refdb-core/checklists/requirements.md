@@ -33,4 +33,12 @@
 
 - Owner diagnostic-pair and pharmacopoeia mapping inputs are explicit assumptions and Gate S prerequisites, not silently invented values.
 - CI resource limits and exact mini-library fixture are intentionally delegated to the approved Plan while their acceptance obligation remains in this Spec.
-- This checklist is a draft quality self-check; reviewer approval is still required before Gate S.
+- The checks were initially generated as a self-check; the Reviewer Confirmation below records the subsequent Gate S decision.
+
+## Reviewer Confirmation
+
+- **Gate**: Gate S — Specification Ready
+- **Decision**: PASS
+- **Reviewed**: 2026-08-12
+- **Reviewer**: Owner-authorized project reviewer
+- **Scope**: All 11 Gate S checks passed; the golden diagnostic-pair list and pharmacopoeia mapping scope are recorded as Owner inputs.
