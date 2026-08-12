@@ -1,0 +1,12 @@
+toolchain:
+  spec_kit: "0.16.2"
+  integration: "claude"
+  nf_core_tools: "4.1.0"
+  nextflow: "26.04.6"
+  presets: []
+  extensions: []
+  canon: "not-installed"
+  upgrade_policy: "review-before-change"
+  date_installed: "2026-08-12"
+  notes:
+    prek: "nf-core create 后处理缺失，operational issue，待补装"

@@ -8,3 +8,6 @@ testing*
 *.pyc
 null/
 .lineage/
+
+# Claude Code local-only configuration (shared Spec Kit skills remain tracked)
+.claude/settings.local.json
