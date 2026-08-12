@@ -5,7 +5,8 @@
 
 ## 1. Authority Model
 - R1.1 Spec Kit 是唯一治理控制面。聊天、AI memory、README、Issue、代码注释均非权威来源。
-- R1.2 权威层级：人类显式决策 > Constitution > Approved Spec > Approved Plan > Approved Tasks > Implementation > 运行证据 > 非正式记录。
+- R1.2 权威层级：人类显式决策 > Constitution > Approved Project Vision > Approved Feature Spec > Approved Plan > Approved Tasks > Implementation > 运行证据 > 非正式记录。
+  Vision 只约束方向、技术边界与路线图；不承载 Feature 级需求。
 - R1.3 代码是"发生了什么"的事实，不是"应该是什么"的权威。代码与 Spec 冲突时 MUST 进入冲突判定，禁止自动任一边获胜。
 
 ## 2. Scope Governance
@@ -37,6 +38,7 @@
 ## 7. Change Control
 - R7.1 变更分级：C0 措辞 / C1 澄清 / C2 设计 / C3 需求行为 / C4 Scope / C5 宪法。回退到对应 owning layer 重走下游。
 - R7.2 Drift（Spec/Plan/Tasks/Code/文档/工具链不一致）MUST 显式暴露、分类，在 owning layer 解决。
+- R7.3 Vision 的修改按 C3 级流程处理（Owner 批准 + 下游 Feature 影响检查）。
 
 ## 8. AI Agent Permissions
 - R8.1 Agent 对 Constitution/Spec/Plan/验收标准：READ+PROPOSE，WRITE 受控，APPROVE 归人类。Agent 永远无 silent override authority。
