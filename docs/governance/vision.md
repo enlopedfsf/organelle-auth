@@ -1,7 +1,7 @@
 # herbauth 项目愿景与技术路线（North Star）
 
-> 状态：Owner 审议稿 v1.0（未经 Owner 明确批准不生效）
-> 层级：拟纳入 Approved Project Vision（Owner 批准后按 Constitution R1.2 生效）
+> 状态：Owner 批准版 v1.0
+> 层级：Approved Project Vision（按 Constitution R1.2 生效）
 > 作用：所有 Feature Intake 的 WHY 来源；记录技术边界与路线图
 > 维护：变更走 C3 流程；保持精简，不吸收 Feature 级细节
 > 基线日期：2026-08-12

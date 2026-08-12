@@ -2,7 +2,7 @@
 
 **Date:** 2026-08-12
 **Artifact reviewed:** `docs/governance/vision.md`
-**Review status:** Findings accepted; revised Vision remains `BLOCKED` pending the Owner's explicit final approval.
+**Review status:** Findings accepted; Owner explicitly approved Vision v1.0 on 2026-08-12.
 
 ## Findings and disposition
 
@@ -27,12 +27,11 @@
 - Plant mitogenome assembly with low-coverage HiFi data: https://academic.oup.com/hr/article/11/3/uhae023/7588823
 - WGS identification and quantification in pollen mock mixtures: https://pmc.ncbi.nlm.nih.gov/articles/PMC8601920/
 
-## Required next decision
+## Approval decision
 
-The Owner must read the revised Constitution and Vision and explicitly either:
-
-- approve Vision v1.0, after which its header is changed to `Owner approved v1.0` in a separate approval commit; or
-- request further changes, keeping the Vision `BLOCKED` and non-effective.
+The Owner completed the final review and explicitly approved Vision v1.0. The Vision
+header was changed from review draft to `Owner 批准版 v1.0` in a separate approval
+commit. It is now effective as `Approved Project Vision` under Constitution R1.2.
 
 ## Follow-up review: three blocking findings
 
@@ -42,4 +41,5 @@ The final review identified and corrected three consistency issues:
 2. Section 3.5 now requires `UNKNOWN` for insufficient evidence. Any future degraded-confidence scheme must be defined by the affected Feature Spec before use.
 3. The former “approved technical decision index” is now a decision index. Each ADR must be written and approved before the Gate S of its first affected Feature before it can be cited as approved.
 
-After these corrections, no further blocking inconsistency was found. The artifact remains `BLOCKED` solely because explicit Owner approval has not yet been recorded.
+After these corrections, no further blocking inconsistency was found. The Owner
+approval removes the review blocker; future changes must follow Constitution R7.3.
