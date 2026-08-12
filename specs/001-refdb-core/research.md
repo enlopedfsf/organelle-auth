@@ -1,0 +1,41 @@
+# F1a REFDB_CORE Research
+
+**Date**: 2026-08-13
+
+## Decision 1: Orchestration boundary
+
+**Decision**: Use the existing nf-core Nextflow DSL2 pipeline for orchestration and small pinned helper utilities for deterministic record-level transformations.
+
+**Rationale**: This preserves the repository's nf-core governance, test profile, resume/provenance behavior, and module conventions while keeping data-model logic independently testable.
+
+**Alternatives considered**: A standalone shell or Python driver would reduce initial scaffolding but weaken nf-core integration and CI contract coverage.
+
+## Decision 2: Candidate versus release gates
+
+**Decision**: Gates 1–3 run per candidate record; Gate 4 runs once per candidate release regression set. A failure in Gates 1–3 creates rejected/quarantine disposition; a Gate-4 failure blocks release publication without mutating the candidate evidence.
+
+**Rationale**: Regression discrimination validates the assembled release as a whole and cannot be assigned independently to one sequence without changing its semantics.
+
+## Decision 3: Taxonomy normalization
+
+**Decision**: Use stable taxid as the normalized identity key; preserve accepted name, synonyms, author string, and original source name as separate metadata. Record the taxonomy version/date snapshot in MANIFEST.
+
+**Rationale**: This prevents name drift from changing identity or reproducibility while preserving audit context.
+
+## Decision 4: Source tiers
+
+**Decision**: v1 admits `REFSEQ_COMPLETE` only unless Gate P explicitly approves an additional complete-record tier. `SRA_ASSEMBLED` and `LONGREAD_CURATED` are reserved values and are rejected from v1 admission with explicit disposition, not silently ignored.
+
+**Rationale**: A narrow v1 admission policy preserves evidence quality while keeping future interfaces stable.
+
+## Decision 5: Completeness contract direction
+
+**Decision**: Define separate contracts for animal mitochondrial sequence/annotation completeness and plant chloroplast sequence/structure/annotation completeness. Any failure is non-core; the Plan will choose one consistent quarantine/reject disposition per failure class and expose it in reports.
+
+**Rationale**: “Complete genome” has different biological checks for mitochondrial and chloroplast references and must not be reduced to one generic length test.
+
+## Decision 6: Diagnostic-pair evidence
+
+**Decision**: The five-pair fixture is Owner input. Two citations are recorded; three remain `TBD` and block Gate P until exact sources directly supporting the pair are supplied or the pair is replaced under C1.
+
+**Rationale**: A vague citation cannot support an auditable gold-standard regression contract.
