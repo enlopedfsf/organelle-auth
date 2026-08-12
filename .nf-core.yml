@@ -1,0 +1,16 @@
+repository_type: pipeline
+
+nf_core_version: 4.1.0
+
+lint: {}
+
+template:
+  org: nf-core
+  name: herbauth
+  description: Organelle-genome-based authentication of multi-ingredient herbal materials
+    and preparations
+  author: LinweiLi
+  version: 1.0.0dev
+  force: true
+  outdir: herbauth
+  is_nfcore: true
