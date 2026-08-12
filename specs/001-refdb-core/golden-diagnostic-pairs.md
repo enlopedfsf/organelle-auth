@@ -4,10 +4,10 @@
 
 | # | 正品 | 伪品/易混品 | 区分证据来源 |
 |---|---|---|---|
-| 1 | Panax ginseng C.A.Mey. | Panax quinquefolius L. | 已发表 DNA 条形码与 KASP 研究（如 Wang et al. 2022, Front. Nutr. 利用 mini-barcode 区 SNP 区分人参与西洋参） |
-| 2 | Fritillaria cirrhosa D.Don | Fritillaria thunbergii Miq. | Wu et al. 2021, Chinese Medicine：贝母属叶绿体全基因组超级条形码实现种级区分 |
-| 3 | Ophiocordyceps sinensis (Berk.) G.H.Sung et al. | Cordyceps militaris (L.) Fr. | 已发表 ITS/条形码研究（冬虫夏草与蛹虫草 ITS 区稳定差异，多项研究） |
-| 4 | Crocus sativus L. | Carthamus tinctorius L. | ITS2 二级结构及序列差异，药典 DNA 条形码鉴别指导原则收载方向 |
-| 5 | Saiga tatarica L. | Capra hircus L. | COI 条形码区分（动物药材 COI 通用条形码，多项已发表研究） |
+| 1 | Panax ginseng C.A.Mey. | Panax quinquefolius L. | Wang G. et al. 2022, “Detection of adulteration... Qipi Pill using KASP”, *Frontiers in Nutrition*, DOI: 10.3389/fnut.2022.837268（含人参/西洋参 mini-barcode SNP 位点） |
+| 2 | Fritillaria cirrhosa D.Don | Fritillaria thunbergii Miq. | Wu L. et al. 2021, “Plant super-barcode: ... closely related species of Fritillaria”, *Chinese Medicine*, DOI: 10.1186/s13020-021-00460-z |
+| 3 | Ophiocordyceps sinensis (Berk.) G.H.Sung et al. | Cordyceps militaris (L.) Fr. | **TBD**（Gate P 前补齐：ITS 区分文献，须确认直接支持该物种对） |
+| 4 | Crocus sativus L. | Carthamus tinctorius L. | **TBD**（Gate P 前补齐：ITS2 鉴别文献，药典 DNA 条形码指导原则相关） |
+| 5 | Saiga tatarica L. | Capra hircus L. | **TBD**（Gate P 前补齐：COI 条形码动物药材鉴别文献） |
 
 规则：本清单变更走 C1 流程；新增对必须附已发表区分证据来源。
