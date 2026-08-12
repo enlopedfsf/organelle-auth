@@ -1,7 +1,7 @@
 # herbauth 项目愿景与技术路线（North Star）
 
 > 状态：Owner 审议稿 v1.0（未经 Owner 明确批准不生效）
-> 层级：Approved Project Vision（权威链见 Constitution R1.2）
+> 层级：拟纳入 Approved Project Vision（Owner 批准后按 Constitution R1.2 生效）
 > 作用：所有 Feature Intake 的 WHY 来源；记录技术边界与路线图
 > 维护：变更走 C3 流程；保持精简，不吸收 Feature 级细节
 > 基线日期：2026-08-12
@@ -41,8 +41,9 @@
 4. v1 不做未见物种开放集检测。候选方法归 v2 研究，本文件不预先
    批准任何具体实现架构。
 5. 对 DNA 严重降解、有效模板不足或低于可判定阈值的样本，按宪法
-   R5.2/R5.3：MUST 返回 UNKNOWN 或相应降级置信度，MUST NOT
-   强行作出正品/伪品判定。
+   R5.2/R5.3 MUST 返回 UNKNOWN，MUST NOT 强行作出正品/伪品判定。
+   若未来引入降级置信度，必须由对应 Feature Spec 明确定义等级、阈值、
+   证据和报告语义后方可使用。
 
 ## 4. 参考库定位（长期数据资产）
 
@@ -82,7 +83,10 @@ F7 横跨各层（F1a 后启动骨架）。细节在各 Feature Intake 时讨论
 4. 参考库 HiFi 长读长补测通道（候选工具 TIPPo/PMAT2）
 5. 检出灵敏度向更低丰度扩展（需测序深度配合标定）
 
-## 7. 已批准技术决策索引
+## 7. 技术决策索引
+
+以下编号是已记录的决策索引；ADR 正文必须在受影响 Feature 的 Gate S
+之前落盘并完成批准，方可作为已批准决策引用。
 
 - DEC-001a 样本分析层：短读长不支持植物线粒体完整结构声明
 - DEC-001b 参考库层：保留长读长补测可能（v2）

@@ -33,3 +33,13 @@ The Owner must read the revised Constitution and Vision and explicitly either:
 
 - approve Vision v1.0, after which its header is changed to `Owner approved v1.0` in a separate approval commit; or
 - request further changes, keeping the Vision `BLOCKED` and non-effective.
+
+## Follow-up review: three blocking findings
+
+The final review identified and corrected three consistency issues:
+
+1. The draft now states that it is only a proposed `Approved Project Vision`; the R1.2 authority position becomes effective only after explicit Owner approval.
+2. Section 3.5 now requires `UNKNOWN` for insufficient evidence. Any future degraded-confidence scheme must be defined by the affected Feature Spec before use.
+3. The former “approved technical decision index” is now a decision index. Each ADR must be written and approved before the Gate S of its first affected Feature before it can be cited as approved.
+
+After these corrections, no further blocking inconsistency was found. The artifact remains `BLOCKED` solely because explicit Owner approval has not yet been recorded.
