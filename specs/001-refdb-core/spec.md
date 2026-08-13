@@ -4,7 +4,7 @@
 
 **Created**: 2026-08-12
 
-**Status**: Approved — Gate S passed 2026-08-12
+**Status**: PASS — Gate S re-passed 2026-08-13 after Owner-approved C3 diagnostic-fixture replacement
 
 **Input**: User description: Establish a governed organelle-genome reference-library builder and produce the first complete release (`refdb v1.0.0`) for herbal-material authentication.
 

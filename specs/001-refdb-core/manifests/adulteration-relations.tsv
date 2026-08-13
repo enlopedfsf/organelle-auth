@@ -1,0 +1,6 @@
+relation_id	authentic_taxid	authentic_name	adulterant_taxid	adulterant_name	evidence_type	evidence_doi	verification_status
+ADRPAIR-001	4054	Panax ginseng	44588	Panax quinquefolius	mini-barcode SNP/KASP	10.3389/fnut.2022.837268	VERIFIED
+ADRPAIR-002	108544	Fritillaria cirrhosa	108546	Fritillaria thunbergii	complete-plastome super-barcode	10.1186/s13020-021-00460-z	VERIFIED
+ADRPAIR-003	4054	Panax ginseng	44586	Panax notoginseng	complete-plastome authentication markers	10.1021/acs.jafc.7b00925	VERIFIED
+ADRPAIR-004	82528	Crocus sativus	4222	Carthamus tinctorius	species-specific qPCR	10.1016/j.foodchem.2017.02.136	VERIFIED
+ADRPAIR-005	34875	Saiga tatarica	9925	Capra hircus	COI full/mini-barcode	10.1002/ece3.1457	VERIFIED

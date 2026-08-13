@@ -1,13 +1,26 @@
-# F1a 金标准鉴别对清单 v1（Owner 批准，2026-08-12）
+# F1a 金标准鉴别对清单 v1（Owner C3 批准版，2026-08-13）
 
-判定标准（与 spec 一致）：两参考记录全序列比对存在 ≥1 个固定 SNP/indel 即可区分。
+判定标准（与 spec 一致）：两参考记录全序列比对存在 ≥1 个固定 SNP/indel
+即可区分。机器可读关系与 taxid 见
+[`manifests/adulteration-relations.tsv`](./manifests/adulteration-relations.tsv)。
+
+下表文献用于证明正品—混伪关系及既有 DNA 鉴别依据；它不代替本 release 的
+Gate 4 回归证据。即使文献采用 qPCR、mini-barcode 或单一标记，Gate 4 仍必须
+对本 release 双方细胞器参考独立执行上述全序列判定。
 
 | # | 正品 | 伪品/易混品 | 区分证据来源 |
 |---|---|---|---|
-| 1 | Panax ginseng C.A.Mey. | Panax quinquefolius L. | Wang G. et al. 2022, “Detection of adulteration... Qipi Pill using KASP”, *Frontiers in Nutrition*, DOI: 10.3389/fnut.2022.837268（含人参/西洋参 mini-barcode SNP 位点） |
-| 2 | Fritillaria cirrhosa D.Don | Fritillaria thunbergii Miq. | Wu L. et al. 2021, “Plant super-barcode: ... closely related species of Fritillaria”, *Chinese Medicine*, DOI: 10.1186/s13020-021-00460-z |
-| 3 | Ophiocordyceps sinensis (Berk.) G.H.Sung et al. | Cordyceps militaris (L.) Fr. | Liu Y., Wang X., Gao Z., Han J., Xiang L. 2017. “Detection of *Ophiocordyceps sinensis* and Its Common Adulterates Using Species-Specific Primers.” *Frontiers in Microbiology* 8:1179. DOI: 10.3389/fmicb.2017.01179（明确将 *C. militaris* 列为掺伪种并用 ITS 衍生标记区分） |
-| 4 | Crocus sativus L. | Carthamus tinctorius L. | Villa C., Costa J., Oliveira M.B.P.P., Mafra I. 2017. “Novel quantitative real-time PCR approach to determine safflower (*Carthamus tinctorius*) adulteration in saffron (*Crocus sativus*).” *Food Chemistry* 229:680–687. DOI: 10.1016/j.foodchem.2017.02.132（该物种对的 DNA 鉴别研究） |
-| 5 | Saiga tatarica L. | Capra hircus L. | Chen J., Jiang Z., Li C. et al. 2015. “Identification of ungulates used in a traditional Chinese medicine with DNA barcoding technology.” *Ecology and Evolution* 5(10). DOI: 10.1002/ece3.1457（COI 鉴别赛加羚羊角及常见代用品；Gate P 前复核该文物种覆盖表确认 *C. hircus*） |
+| 1 | *Panax ginseng* | *Panax quinquefolius* | Wang G. et al. 2022, KASP/mini-barcode SNP, DOI: 10.3389/fnut.2022.837268 |
+| 2 | *Fritillaria cirrhosa* | *Fritillaria thunbergii* | Wu L. et al. 2021, complete-plastome super-barcode, DOI: 10.1186/s13020-021-00460-z |
+| 3 | *Panax ginseng* | *Panax notoginseng* | Nguyen V.B. et al. 2017, complete-chloroplast authentication markers, DOI: 10.1021/acs.jafc.7b00925 |
+| 4 | *Crocus sativus* | *Carthamus tinctorius* | Villa C. et al. 2017, species-specific qPCR, DOI: 10.1016/j.foodchem.2017.02.136 |
+| 5 | *Saiga tatarica* | *Capra hircus* | Chen J. et al. 2015, COI full/mini-barcode with both species explicitly tested, DOI: 10.1002/ece3.1457 |
 
-规则：本清单变更走 C1 流程；新增对必须附已发表区分证据来源。
+原第 3 对 *Ophiocordyceps sinensis / Cordyceps militaris* 因双方均为真菌，
+违反 F1a“动物线粒体 + 植物叶绿体”范围，已由第 3 对 Panax 叶绿体关系替换；
+Owner 于 2026-08-13 明确批准该 C3 变更，F1a Scope 不变，Gate S 重新 PASS。
+该处置记录在 `scope-exclusions.tsv`，不是静默删除。
+
+规则：替换已批准的鉴别对会改变 release 回归行为，必须走 C3 流程并由
+Owner 重新批准；新增对必须附可核验区分证据来源并同步更新
+机器可读关系。自然语言中的笼统“已发表研究”不构成 Gate P 证据。

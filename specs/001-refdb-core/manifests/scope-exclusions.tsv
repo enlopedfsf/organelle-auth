@@ -1,0 +1,4 @@
+exclusion_id	item	taxid	accepted_name	reason	disposition
+EX-001	茯苓	81056	Wolfiporia cocos	2025 monograph is fungal and has no plant chloroplast target	OUT_OF_SCOPE_F1A_REQUIRES_SCOPE_CHANGE
+EX-002	山羊角	9925	Capra hircus	not a selected 2025 Volume-I materia-medica monograph; used as a documented Saiga substitute	ADULTERANT_RELATION_ONLY
+EX-003	冬虫夏草/蛹虫草金标准对	72228/73501	Ophiocordyceps sinensis/Cordyceps militaris	fungal pair conflicts with animal-mitochondrial plus plant-chloroplast F1a scope	REPLACED_BY_ADRPAIR-003

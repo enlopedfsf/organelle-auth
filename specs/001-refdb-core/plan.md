@@ -4,6 +4,8 @@
 
 **Input**: Feature specification from `specs/001-refdb-core/spec.md`
 
+**Plan Status**: BLOCKED — Gate S re-passed; Gate P awaits C2 revalidation and listed preconditions
+
 ## Summary
 
 F1a will build a governed `refdb v1.0.0` reference-library release for animal mitochondrial and plant chloroplast complete-genome candidates from a pinned NCBI manifest. The implementation will use Nextflow DSL2 for reproducible orchestration and nf-core conventions, with small version-pinned helper utilities for manifest normalization, gate evaluation, reports, and release verification. Large reference assets stay outside Git; CI consumes an approved mini library.
@@ -16,7 +18,9 @@ The Plan must produce five Gate-P hard deliverables:
 4. A concrete `source_tier` vocabulary and v1 admissibility/rejection policy.
 5. A concrete pharmacopoeia core-subset manifest contract and consumption path.
 
-The three `TBD` diagnostic-pair citations remain open until Gate P; no unsupported citation will be invented.
+All five diagnostic-pair citations are resolved. The Owner approved replacement of the former
+fungal pair with the in-scope *Panax ginseng / P. notoginseng* complete-plastome relation on
+2026-08-13; F1a Scope is unchanged and no fungal reference product is proposed.
 
 ## Technical Context
 
@@ -36,11 +40,15 @@ The three `TBD` diagnostic-pair citations remain open until Gate P; no unsupport
 
 **Constraints**: No silent record skipping; no degraded release publication; no plant mitochondrial references; no SRA supplementation or HiFi implementation in F1a; fixed toolchain and source/taxonomy snapshots; immutable release directories.
 
-**Scale/Scope**: Initial pharmacopoeia core subset of approximately 50–100 taxa, animal mitochondrial and plant chloroplast references, plus a separate extension and quarantine product.
+**Scale/Scope**: The concrete 2025 Volume-I subset contains 58 medicinal-material
+monographs (49 plant, 9 animal) and 98 legal-origin rows. Coverage is computed over 89
+currently normalized unique species/infraspecies taxids, not over material or origin-row
+counts. Animal mitochondrial and plant chloroplast references are emitted with separate
+extension and quarantine products.
 
 ## Constitution Check
 
-*GATE: PASS before Phase 0 research; re-check after Phase 1 design.*
+*GATE: Gate S PASS; Gate P BLOCKED pending the separate C2 Plan revalidation and preconditions below.*
 
 - PASS: Spec Kit remains the single governance control plane.
 - PASS: Plan defines HOW without adding requirements or changing Scope.
@@ -50,7 +58,9 @@ The three `TBD` diagnostic-pair citations remain open until Gate P; no unsupport
 - PASS: Reference versions, taxonomy snapshot, containers, and source tiers are pinned or made explicit inputs.
 - PASS: Large assets remain outside Git; mini fixtures are bounded for CI.
 - PASS: DEC-001a, DEC-001b, and DEC-007 are honored.
-- BLOCKED for Gate P until the three TBD citation records are resolved, the concrete pharmacopoeia subset manifest is supplied, and exact tool versions are pinned in the implementation toolchain record.
+- BLOCKED for Gate P until the pharmacopoeia package is Owner-verified, its explicit
+  unresolved/open-group taxonomy records are decided, and exact tool versions are pinned in
+  the implementation toolchain record.
 
 ## Requirement Mapping
 
@@ -76,9 +86,20 @@ specs/001-refdb-core/
 ├── checklists/requirements.md
 ├── golden-diagnostic-pairs.md
 ├── pharmacopoeia-scope.md
+├── pharmacopoeia-core-subset-draft.md
 ├── plan.md
 ├── research.md
 ├── data-model.md
+├── manifests/
+│   ├── pharmacopoeia-materials.tsv
+│   ├── pharmacopoeia-origins.tsv
+│   ├── adulteration-relations.tsv
+│   ├── scope-exclusions.tsv
+│   └── taxonomy-snapshot.yml
+├── reviews/
+│   ├── 2026-08-13-pharmacopoeia-manifest-review.md
+│   ├── owner-decision-packet.md
+│   └── pharmacopoeia-owner-verification.tsv
 ├── contracts/
 │   ├── manifest-schema.md
 │   ├── gate-and-disposition.md
@@ -132,7 +153,10 @@ docs/governance/refdb-operations.md
 - **Taxonomy drift**: pin and record taxonomy snapshot; preserve original and synonym names.
 - **Incomplete or mislabelled references**: fail admission or quarantine with evidence; never silently promote.
 - **Release mutability**: publish through a temporary build area, verify checksums, then atomically finalize a versioned directory.
-- **Unresolved evidence citations**: keep three diagnostic pairs `TBD` and block Gate P until exact citations are supplied.
+- **Open pharmacopoeia origins**: preserve open genus-level clauses as `UNRESOLVED_GROUP`;
+  never choose one convenient species or count the genus as covered.
+- **Nomenclatural conflict**: keep the *Dioscorea opposita* mapping in curator-review status
+  until Owner approval; do not accept an automated string match to the wrong biological taxon.
 - **Reference-scale storage**: externalize large assets and validate free space before acquisition.
 
 ## Alternatives Considered
@@ -146,7 +170,7 @@ docs/governance/refdb-operations.md
 
 Gate P cannot pass until:
 
-1. The three `TBD` diagnostic-pair citations are resolved or the affected pairs are formally removed/replaced through C1.
-2. The 50–100 taxon pharmacopoeia core-subset manifest is supplied and its schema is accepted.
-3. Exact versions/builds for NCBI acquisition, taxonomy snapshot, sequence validation, comparison tools, containers, Nextflow, and nf-test are recorded.
-4. The five hard deliverables above are reviewed and have no unresolved critical findings.
+1. The 2025 Volume-I pharmacopoeia material/origin package is Owner-verified, its schema is
+   accepted, and all unresolved/open-group/curator-review mappings have an explicit decision.
+2. Exact versions/builds for NCBI acquisition, taxonomy snapshot, sequence validation, comparison tools, containers, Nextflow, and nf-test are recorded.
+3. The five hard deliverables above are reviewed and have no unresolved critical findings.

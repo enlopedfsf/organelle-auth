@@ -42,3 +42,12 @@
 - **Reviewed**: 2026-08-12
 - **Reviewer**: Owner-authorized project reviewer
 - **Scope**: All 11 Gate S checks passed; the golden diagnostic-pair list and pharmacopoeia mapping scope are recorded as Owner inputs.
+
+## C3 Re-review — Diagnostic-fixture replacement
+
+- **Change**: Replace the approved fungal pair *Ophiocordyceps sinensis / Cordyceps
+  militaris* with the in-scope plastome pair *Panax ginseng / Panax notoginseng*.
+- **Classification**: C3 requirement-behavior change; the executable regression target changes.
+- **Decision**: PASS — explicitly approved by the Owner on 2026-08-13; F1a Scope is unchanged.
+- **Historical note**: The 2026-08-12 PASS remains evidence for the prior baseline. This
+  C3 re-review is the authority for the replacement fixture and the re-passed Gate S.

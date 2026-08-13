@@ -1,0 +1,99 @@
+material_id	origin_ordinal	pharmacopoeia_name	pharmacopoeia_scientific_name	taxid	accepted_name	taxon_rank	kingdom	source_qualifier	normalization_status
+M001	1	人参	Panax ginseng	4054	Panax ginseng	SPECIES	PLANT		EXACT
+M002	1	西洋参	Panax quinquefolium	44588	Panax quinquefolius	SPECIES	PLANT		SYNONYM
+M003	1	三七	Panax notoginseng	44586	Panax notoginseng	SPECIES	PLANT		EXACT
+M004	1	蒙古黄芪	Astragalus membranaceus var. mongholicus	119829	Astragalus mongholicus	SPECIES	PLANT		SYNONYM
+M004	2	膜荚黄芪	Astragalus membranaceus	649199	Astragalus membranaceus	SPECIES	PLANT		EXACT
+M005	1	党参	Codonopsis pilosula	86864	Codonopsis pilosula	SPECIES	PLANT		EXACT
+M005	2	素花党参	Codonopsis pilosula var. modesta	94283	Codonopsis pilosula var. modesta	VARIETY	PLANT		EXACT
+M005	3	川党参	Codonopsis tangshen	94284	Codonopsis pilosula subsp. tangshen	SUBSPECIES	PLANT		SYNONYM
+M006	1	当归	Angelica sinensis	165353	Angelica sinensis	SPECIES	PLANT		EXACT
+M007	1	川芎	Ligusticum chuanxiong	2689076	Ligusticum chuanxiong	SPECIES	PLANT		EXACT
+M008	1	白芷	Angelica dahurica	48101	Angelica dahurica	SPECIES	PLANT		EXACT
+M008	2	杭白芷	Angelica dahurica var. formosana	714446	Angelica dahurica var. formosana	VARIETY	PLANT		EXACT
+M009	1	柴胡	Bupleurum chinense	52451	Bupleurum chinense	SPECIES	PLANT	北柴胡	EXACT
+M009	2	狭叶柴胡	Bupleurum scorzonerifolium	48105	Bupleurum scorzonerifolium	SPECIES	PLANT	南柴胡	EXACT
+M010	1	甘草	Glycyrrhiza uralensis	74613	Glycyrrhiza uralensis	SPECIES	PLANT		EXACT
+M010	2	胀果甘草	Glycyrrhiza inflata	74614	Glycyrrhiza inflata	SPECIES	PLANT		EXACT
+M010	3	光果甘草	Glycyrrhiza glabra	49827	Glycyrrhiza glabra	SPECIES	PLANT		EXACT
+M011	1	黄芩	Scutellaria baicalensis	65409	Scutellaria baicalensis	SPECIES	PLANT		EXACT
+M012	1	连翘	Forsythia suspensa	126418	Forsythia suspensa	SPECIES	PLANT		EXACT
+M013	1	忍冬	Lonicera japonica	105884	Lonicera japonica	SPECIES	PLANT		EXACT
+M014	1	菊	Chrysanthemum morifolium	41568	Chrysanthemum x morifolium	SPECIES	PLANT		SYNONYM
+M015	1	蒲公英	Taraxacum mongolicum	90037	Taraxacum mongolicum	SPECIES	PLANT		EXACT
+M015	2	碱地蒲公英	Taraxacum borealisinense			SPECIES	PLANT		UNRESOLVED_NAME
+M015	3	同属数种植物	Taraxacum spp.	49743	Taraxacum	GENUS	PLANT	open legal group	UNRESOLVED_GROUP
+M016	1	菘蓝	Isatis indigotica	3242077	Isatis indigotica	SPECIES	PLANT		EXACT
+M017	1	丹参	Salvia miltiorrhiza	226208	Salvia miltiorrhiza	SPECIES	PLANT		EXACT
+M018	1	黄连	Coptis chinensis	261450	Coptis chinensis	SPECIES	PLANT	味连	EXACT
+M018	2	三角叶黄连	Coptis deltoidea	261449	Coptis deltoidea	SPECIES	PLANT	雅连	EXACT
+M018	3	云连	Coptis teeta	261448	Coptis teeta	SPECIES	PLANT	云连	EXACT
+M019	1	川贝母	Fritillaria cirrhosa	108544	Fritillaria cirrhosa	SPECIES	PLANT		EXACT
+M019	2	暗紫贝母	Fritillaria unibracteata	152095	Fritillaria unibracteata	SPECIES	PLANT		EXACT
+M019	3	甘肃贝母	Fritillaria przewalskii	152092	Fritillaria przewalskii	SPECIES	PLANT		EXACT
+M019	4	梭砂贝母	Fritillaria delavayi	152088	Fritillaria delavayi	SPECIES	PLANT		EXACT
+M019	5	太白贝母	Fritillaria taipaiensis	152093	Fritillaria taipaiensis	SPECIES	PLANT		EXACT
+M019	6	瓦布贝母	Fritillaria unibracteata var. wabuensis	744039	Fritillaria unibracteata var. wabuensis	VARIETY	PLANT		EXACT
+M020	1	浙贝母	Fritillaria thunbergii	108546	Fritillaria thunbergii	SPECIES	PLANT		EXACT
+M021	1	麦冬	Ophiopogon japonicus	100506	Ophiopogon japonicus	SPECIES	PLANT		EXACT
+M022	1	天麻	Gastrodia elata	91201	Gastrodia elata	SPECIES	PLANT	reduced plastome	EXACT
+M023	1	金钗石斛	Dendrobium nobile	94219	Dendrobium nobile	SPECIES	PLANT	cultivated	EXACT
+M023	2	霍山石斛	Dendrobium huoshanense	154293	Dendrobium huoshanense	SPECIES	PLANT	cultivated	EXACT
+M023	3	鼓槌石斛	Dendrobium chrysotoxum	161865	Dendrobium chrysotoxum	SPECIES	PLANT	cultivated	EXACT
+M023	4	流苏石斛	Dendrobium fimbriatum	117953	Dendrobium fimbriatum	SPECIES	PLANT	cultivated	EXACT
+M023	5	同属植物近似种	Dendrobium spp.	37818	Dendrobium	GENUS	PLANT	open legal group	UNRESOLVED_GROUP
+M024	1	宁夏枸杞	Lycium barbarum	112863	Lycium barbarum	SPECIES	PLANT		EXACT
+M025	1	五味子	Schisandra chinensis	50507	Schisandra chinensis	SPECIES	PLANT	北五味子	EXACT
+M026	1	山茱萸	Cornus officinalis	16906	Cornus officinalis	SPECIES	PLANT		EXACT
+M027	1	薯蓣	Dioscorea opposita	55575	Dioscorea polystachya	SPECIES	PLANT	Chinese-yam usage; nomenclatural conflict requires Owner confirmation	CURATOR_REVIEW_REQUIRED
+M028	1	地黄	Rehmannia glutinosa	99300	Rehmannia glutinosa	SPECIES	PLANT		EXACT
+M029	1	白术	Atractylodes macrocephala	265785	Atractylodes macrocephala	SPECIES	PLANT		EXACT
+M030	1	茅苍术	Atractylodes lancea	41486	Atractylodes lancea	SPECIES	PLANT		EXACT
+M030	2	北苍术	Atractylodes chinensis	69404	Atractylodes chinensis	SPECIES	PLANT		EXACT
+M031	1	薏米	Coix lacryma-jobi var. mayuen	714458	Coix lacryma-jobi var. ma-yuen	VARIETY	PLANT		SYNONYM
+M032	1	橘	Citrus reticulata	85571	Citrus reticulata	SPECIES	PLANT	includes cultivated varieties	EXACT
+M033	1	阳春砂	Amomum villosum	199627	Wurfbainia villosa	SPECIES	PLANT		SYNONYM
+M033	2	绿壳砂	Amomum villosum var. xanthioides	252870	Wurfbainia villosa var. xanthioides	VARIETY	PLANT		SYNONYM
+M033	3	海南砂	Amomum longiligulare	648859	Wurfbainia longiligularis	SPECIES	PLANT		SYNONYM
+M034	1	肉桂	Cinnamomum cassia	119260	Cinnamomum aromaticum	SPECIES	PLANT		SYNONYM
+M035	1	丁香	Eugenia caryophyllata	219868	Syzygium aromaticum	SPECIES	PLANT		SYNONYM
+M036	1	白木香	Aquilaria sinensis	210372	Aquilaria sinensis	SPECIES	PLANT		EXACT
+M037	1	木香	Aucklandia lappa	324593	Dolomiaea costus	SPECIES	PLANT		SYNONYM
+M038	1	姜黄	Curcuma longa	136217	Curcuma longa	SPECIES	PLANT		EXACT
+M039	1	温郁金	Curcuma wenyujin	136221	Curcuma wenyujin	SPECIES	PLANT	温郁金	EXACT
+M039	2	姜黄	Curcuma longa	136217	Curcuma longa	SPECIES	PLANT	黄丝郁金	EXACT
+M039	3	广西莪术	Curcuma kwangsiensis	136216	Curcuma kwangsiensis	SPECIES	PLANT	桂郁金或绿丝郁金	EXACT
+M039	4	蓬莪术	Curcuma phaeocaulis	136218	Curcuma phaeocaulis	SPECIES	PLANT	桂郁金或绿丝郁金	EXACT
+M040	1	蓬莪术	Curcuma phaeocaulis	136218	Curcuma phaeocaulis	SPECIES	PLANT		EXACT
+M040	2	广西莪术	Curcuma kwangsiensis	136216	Curcuma kwangsiensis	SPECIES	PLANT		EXACT
+M040	3	温郁金	Curcuma wenyujin	136221	Curcuma wenyujin	SPECIES	PLANT	温莪术	EXACT
+M041	1	红花	Carthamus tinctorius	4222	Carthamus tinctorius	SPECIES	PLANT		EXACT
+M042	1	番红花	Crocus sativus	82528	Crocus sativus	SPECIES	PLANT		EXACT
+M043	1	桃	Prunus persica	3760	Prunus persica	SPECIES	PLANT		EXACT
+M043	2	山桃	Prunus davidiana	151430	Prunus davidiana	SPECIES	PLANT		EXACT
+M044	1	山杏	Prunus armeniaca var. ansu	170481	Prunus armeniaca var. ansu	VARIETY	PLANT		EXACT
+M044	2	西伯利亚杏	Prunus sibirica	151440	Prunus sibirica	SPECIES	PLANT		EXACT
+M044	3	东北杏	Prunus mandshurica	122122	Prunus mandshurica	SPECIES	PLANT		EXACT
+M044	4	杏	Prunus armeniaca	36596	Prunus armeniaca	SPECIES	PLANT		EXACT
+M045	1	桑	Morus alba	3498	Morus alba	SPECIES	PLANT	leaf	EXACT
+M046	1	桑	Morus alba	3498	Morus alba	SPECIES	PLANT	root bark	EXACT
+M047	1	钝叶决明	Cassia obtusifolia	346985	Senna obtusifolia	SPECIES	PLANT		SYNONYM
+M047	2	决明（小决明）	Cassia tora	362788	Senna tora	SPECIES	PLANT		SYNONYM
+M048	1	掌叶大黄	Rheum palmatum	137221	Rheum palmatum	SPECIES	PLANT		EXACT
+M048	2	唐古特大黄	Rheum tanguticum	137226	Rheum tanguticum	SPECIES	PLANT		EXACT
+M048	3	药用大黄	Rheum officinale	137220	Rheum officinale	SPECIES	PLANT		EXACT
+M049	1	草麻黄	Ephedra sinica	33152	Ephedra sinica	SPECIES	PLANT		EXACT
+M049	2	中麻黄	Ephedra intermedia	173278	Ephedra intermedia	SPECIES	PLANT		EXACT
+M049	3	木贼麻黄	Ephedra equisetina	173280	Ephedra equisetina	SPECIES	PLANT		EXACT
+M050	1	驴	Equus asinus	9793	Equus asinus	SPECIES	ANIMAL		EXACT
+M051	1	蛤蚧	Gekko gecko	36310	Gekko gecko	SPECIES	ANIMAL		EXACT
+M052	1	赛加羚羊	Saiga tatarica	34875	Saiga tatarica	SPECIES	ANIMAL		EXACT
+M053	1	梅花鹿	Cervus nippon	9863	Cervus nippon	SPECIES	ANIMAL	花鹿茸	EXACT
+M053	2	马鹿	Cervus elaphus	9860	Cervus elaphus	SPECIES	ANIMAL	马鹿茸	EXACT
+M054	1	乌龟	Mauremys reevesii	260615	Mauremys reevesii	SPECIES	ANIMAL		EXACT
+M055	1	中华鳖	Pelodiscus sinensis	13735	Pelodiscus sinensis	SPECIES	ANIMAL		EXACT
+M056	1	蚂蟥	Whitmania pigra	486152	Whitmania pigra	SPECIES	ANIMAL		EXACT
+M056	2	水蛭	Hirudo nipponia	42736	Hirudo nipponia	SPECIES	ANIMAL		EXACT
+M056	3	柳叶蚂蟥	Whitmania acranulata	1329092	Whitmania acranulata	SPECIES	ANIMAL		EXACT
+M057	1	东亚钳蝎	Buthus martensii	34649	Olivierus martensii	SPECIES	ANIMAL		SYNONYM
+M058	1	少棘巨蜈蚣	Scolopendra subspinipes mutilans	2836329	Scolopendra mutilans	SPECIES	ANIMAL		SYNONYM

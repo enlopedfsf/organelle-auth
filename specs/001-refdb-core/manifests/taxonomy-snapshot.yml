@@ -1,0 +1,11 @@
+taxonomy:
+  provider: "NCBI Taxonomy"
+  local_snapshot_label: "2026-04-20-local-taxdump"
+  snapshot_basis: "local names.dmp and nodes.dmp file mtimes"
+  names_dmp_sha256: "fb36c740bf8edf14d61b9b538f8f797cc008d1d0f739801a82e63bee6f2f5042"
+  nodes_dmp_sha256: "38d23764789f75558e126611ef67a8ab80b1e99a8720cdd4c49de0e601abc394"
+  normalization_date: "2026-08-13"
+  caveats:
+    - "Taraxacum borealisinense has no exact NCBI match in this snapshot."
+    - "Open legal groups in Taraxacum and Dendrobium remain genus-level UNRESOLVED_GROUP records."
+    - "Dioscorea opposita is a nomenclatural conflict; taxid 55575 is a curator proposal for the Chinese-yam usage and requires Owner confirmation."

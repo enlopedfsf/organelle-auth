@@ -1,83 +1,39 @@
-# F1a 药典基原种核心子集候选草案
+# F1a 药典基原核心子集（Owner 审议稿）
 
-- **状态**：Owner 审阅草案；不是《中国药典》官方完整清单
-- **用途**：F1a v1.0.0 gap-report 与参考库范围的候选输入
-- **拟定规模**：60 种（植物 50，动物 10）
-- **筛选原则**：高频使用、已知混伪风险、植物/动物两侧代表性、与现有金标准鉴别对及细胞器参考库方向一致
-- **版本核对**：具体《中国药典》版本、药材条目和基原异名须在 Gate P 前逐条核验并由 Owner 批准
-- **混伪标记**：`Y` = 建议纳入首轮混伪/近缘种核查；`N` = 代表性纳入，当前不预置具体混伪对。该标记不是鉴定结论。
+- **法定基线**：《中华人民共和国药典》2025 年版一部；自 2025-10-01 起施行。
+- **官方版本证据**：[国家药监局、国家卫生健康委 2025 年第 29 号公告](https://www.gov.cn/zhengce/zhengceku/202503/content_7015682.htm)。
+- **当前状态**：`BLOCKED_FOR_OWNER_VERIFICATION`。C3 鉴别对替换已于 2026-08-13
+  获 Owner 批准且 Gate S 重新 PASS；条目正文来自 2025 版逐条转录镜像，尚须 Owner 对照合法持有
+  的药典正文确认；镜像不是治理权威。
+- **范围**：58 个 F1a 范围内药材条目（植物 49、动物 9），拆分为 98 条法定基原映射。
+- **规范化进度**：89 个唯一物种/种下 taxid 已 `EXACT` 或 `SYNONYM` 规范化；另有 1 个无精确 NCBI 名称、2 个开放属级表述、1 个山药命名冲突。
 
-| # | 药材名 | 基原学名（候选规范名） | 混伪标记 |
-|---:|---|---|:---:|
-| 1 | 人参 | *Panax ginseng* C.A.Mey. | Y |
-| 2 | 西洋参 | *Panax quinquefolius* L. | Y |
-| 3 | 三七 | *Panax notoginseng* (Burkill) F.H.Chen | Y |
-| 4 | 黄芪 | *Astragalus membranaceus* (Fisch.) Bunge | Y |
-| 5 | 党参 | *Codonopsis pilosula* (Franch.) Nannf. | Y |
-| 6 | 当归 | *Angelica sinensis* (Oliv.) Diels | Y |
-| 7 | 川芎 | *Ligusticum chuanxiong* Hort. | Y |
-| 8 | 白芷 | *Angelica dahurica* (Hoffm.) Benth. & Hook.f. ex Franch. & Sav. | Y |
-| 9 | 柴胡 | *Bupleurum chinense* DC. | Y |
-| 10 | 甘草 | *Glycyrrhiza uralensis* Fisch. ex DC. | Y |
-| 11 | 黄芩 | *Scutellaria baicalensis* Georgi | Y |
-| 12 | 连翘 | *Forsythia suspensa* (Thunb.) Vahl | Y |
-| 13 | 金银花 | *Lonicera japonica* Thunb. | Y |
-| 14 | 菊花 | *Chrysanthemum × morifolium* (Ramat) Hemsl. | Y |
-| 15 | 蒲公英 | *Taraxacum mongolicum* Hand.-Mazz. | Y |
-| 16 | 板蓝根 | *Isatis indigotica* Fortune | Y |
-| 17 | 丹参 | *Salvia miltiorrhiza* Bunge | Y |
-| 18 | 黄连 | *Coptis chinensis* Franch. | Y |
-| 19 | 川贝母 | *Fritillaria cirrhosa* D.Don | Y |
-| 20 | 浙贝母 | *Fritillaria thunbergii* Miq. | Y |
-| 21 | 麦冬 | *Ophiopogon japonicus* (Thunb.) Ker Gawl. | Y |
-| 22 | 天麻 | *Gastrodia elata* Blume | Y |
-| 23 | 石斛 | *Dendrobium nobile* Lindl. | Y |
-| 24 | 枸杞子 | *Lycium barbarum* L. | Y |
-| 25 | 五味子 | *Schisandra chinensis* (Turcz.) Baill. | Y |
-| 26 | 山茱萸 | *Cornus officinalis* Siebold & Zucc. | Y |
-| 27 | 山药 | *Dioscorea opposita* Thunb. | Y |
-| 28 | 地黄 | *Rehmannia glutinosa* (Gaertn.) DC. | Y |
-| 29 | 白术 | *Atractylodes macrocephala* Koidz. | Y |
-| 30 | 苍术 | *Atractylodes lancea* (Thunb.) DC. | Y |
-| 31 | 茯苓 | *Wolfiporia extensa* (Peck) Ginns | Y |
-| 32 | 薏苡仁 | *Coix lacryma-jobi* var. *ma-yuen* (Rom.Caill.) Stapf | Y |
-| 33 | 陈皮 | *Citrus reticulata* Blanco | Y |
-| 34 | 砂仁 | *Amomum villosum* Lour. | Y |
-| 35 | 肉桂 | *Cinnamomum cassia* (L.) J.Presl | Y |
-| 36 | 丁香 | *Syzygium aromaticum* (L.) Merr. & L.M.Perry | Y |
-| 37 | 沉香 | *Aquilaria sinensis* (Lour.) Spreng. | Y |
-| 38 | 木香 | *Aucklandia lappa* Decne. | Y |
-| 39 | 姜黄 | *Curcuma longa* L. | Y |
-| 40 | 郁金 | *Curcuma wenyujin* Y.H.Chen & C.Ling | Y |
-| 41 | 莪术 | *Curcuma phaeocaulis* Valeton | Y |
-| 42 | 红花 | *Carthamus tinctorius* L. | Y |
-| 43 | 西红花 | *Crocus sativus* L. | Y |
-| 44 | 桃仁 | *Prunus persica* (L.) Batsch | Y |
-| 45 | 苦杏仁 | *Prunus armeniaca* L. | Y |
-| 46 | 桑叶 | *Morus alba* L. | N |
-| 47 | 桑白皮 | *Morus alba* L. | N |
-| 48 | 决明子 | *Senna tora* (L.) Roxb. | Y |
-| 49 | 大黄 | *Rheum palmatum* L. | Y |
-| 50 | 麻黄 | *Ephedra sinica* Stapf | Y |
-| 51 | 阿胶 | *Equus asinus* L. | Y |
-| 52 | 蛤蚧 | *Gekko gecko* (Linnaeus) | Y |
-| 53 | 羚羊角 | *Saiga tatarica* L. | Y |
-| 54 | 鹿茸 | *Cervus elaphus* L. | Y |
-| 55 | 龟甲 | *Chinemys reevesii* (Gray) | Y |
-| 56 | 鳖甲 | *Pelodiscus sinensis* (Wiegmann) | Y |
-| 57 | 水蛭 | *Hirudo nipponia* Whitman | Y |
-| 58 | 全蝎 | *Mesobuthus martensii* (Karsch) | Y |
-| 59 | 蜈蚣 | *Scolopendra subspinipes mutilans* L.Koch | Y |
-| 60 | 山羊角 | *Capra hircus* L. | Y |
+## 机器可读输入
 
-## 需要 Gate P 前核验的事项
+- [`manifests/pharmacopoeia-materials.tsv`](./manifests/pharmacopoeia-materials.tsv)：一个药典药材正文一行。
+- [`manifests/pharmacopoeia-origins.tsv`](./manifests/pharmacopoeia-origins.tsv)：药材与法定基原的多对多映射；一个基原声明一行。
+- [`manifests/adulteration-relations.tsv`](./manifests/adulteration-relations.tsv)：有证据支持的正品—混伪关系。
+- [`manifests/scope-exclusions.tsv`](./manifests/scope-exclusions.tsv)：真菌、非药典条目及被替换金标准对的显式处置。
+- [`manifests/taxonomy-snapshot.yml`](./manifests/taxonomy-snapshot.yml)：本轮 NCBI Taxonomy 快照与校验和。
 
-1. 逐条对照 Owner 指定的《中国药典》版本，确认药材条目、基原范围、接受名和异名。
-2. 将每条记录规范化为稳定 taxid、accepted name、synonyms、原始药材名；学名不能仅凭本草名录推断。
-3. 确认 `Morus alba` 同时对应桑叶/桑白皮是有意的多药材映射，而不是重复计数。
-4. 确认 `Wolfiporia extensa` 与传统名称 *Poria cocos* 的 synonym/accepted-name 保存策略。
-5. 将混伪标记 `Y` 转换为有来源的具体混伪关系或明确降为 `N`；不得把候选标记当作已验证事实。
-6. 该清单只定义 F1a 的候选覆盖范围，不自动生成 F1c 鉴别位点，也不代表鉴定性能已验证。
-7. 现有金标准鉴别对中的 *Ophiocordyceps sinensis* / *Cordyceps militaris*
-   属真菌，不在 F1a 的动物线粒体 + 植物叶绿体范围内；在 Gate P 前必须由
-   Owner 决定移出该回归对，或通过正式 Scope 变更扩大 F1a，不能静默纳入。
+Markdown 只作 Owner 审阅视图。流水线 MUST 消费 TSV/YAML，不得解析本文件的自然语言。
+
+## 已纠正的建模错误
+
+1. 药材与基原不是一对一：黄芪、党参、白芷、柴胡、甘草、黄连、川贝母、石斛、苍术、砂仁、郁金、莪术、桃仁、苦杏仁、决明子、大黄、麻黄、鹿茸、水蛭等均有多个法定基原。
+2. 一个 taxon 可服务多个药材：桑叶和桑白皮均映射 `taxid:3498`。gap report 的覆盖单位是唯一 taxid；报告同时保留全部 `material_id`，不得重复计算覆盖。
+3. 茯苓虽为药典条目，但属于真菌，已从 F1a 核心材料集移至 scope exclusions。
+4. 山羊角不是本核心子集的 2025 一部药材正文，只作为 `Saiga tatarica` 的有证据混伪关系保留。
+5. 原真菌金标准对已由 `Panax ginseng / Panax notoginseng` 叶绿体鉴别对替换；
+   Owner 于 2026-08-13 批准该 C3 变更，F1a Scope 不变。
+
+## 仍需 Owner 处理的明确阻塞项
+
+1. 对 58 个条目逐条核对合法持有的 2025 年版一部正文，将 `verification_status` 从 `TRANSCRIBED_PENDING_OWNER` 改为 `OWNER_VERIFIED`；任何缺项或文字冲突均为 `BLOCKED`。
+2. 对药典中“蒲公英同属数种植物”和“石斛同属植物近似种”选择：提供可执行
+   物种清单，或明确批准其以 `UNRESOLVED_GROUP` 进入 gap report。属级占位不得被当成已覆盖物种。
+3. 对 `Taraxacum borealisinense` 在固定 NCBI 快照中无精确匹配选择：提供经核验
+   taxid/接受名，或批准其以 `UNRESOLVED_NAME` 进入 gap report。
+4. 审批山药 `Dioscorea opposita` → `taxid:55575 / Dioscorea polystachya` 的 curator 提案；其命名存在真实歧义，不得自动采用字符串匹配到的 `D. oppositifolia`。
+
+只有上述四项关闭后，本候选清单才可成为 Gate P 的 Owner-approved concrete manifest。

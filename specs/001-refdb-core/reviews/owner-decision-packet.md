@@ -1,0 +1,107 @@
+# F1a Owner Decision Packet
+
+**Status**: BLOCKED — D0 PASS; D1–D5 UNKNOWN; Gate P BLOCKED
+
+This packet separates Gate S re-approval from the additional inputs required for Gate P.
+An Agent may prepare evidence and proposed dispositions but MUST NOT mark an Owner decision
+as approved.
+
+## D0 — C3 diagnostic-fixture replacement (Gate S)
+
+**Proposed decision**: Replace the approved fungal pair *Ophiocordyceps sinensis /
+Cordyceps militaris* with the in-scope plastome pair *Panax ginseng / Panax notoginseng*.
+F1a Scope remains animal mitochondria plus plant chloroplasts.
+
+**Owner decision**: `PASS — approved by Owner, 2026-08-13`
+
+Approval text:
+
+> 批准 C3 变更：F1a 金标准第 3 对由真菌对 Ophiocordyceps sinensis /
+> Cordyceps militaris 替换为范围内的 Panax ginseng / Panax notoginseng；
+> F1a Scope 不变；修订后的 Gate S 重新 PASS。
+
+D0 re-passes Gate S. It does not approve the pharmacopoeia package or Gate P.
+
+## D1 — Verify all 58 pharmacopoeia monographs (Gate P)
+
+Use [`pharmacopoeia-owner-verification.tsv`](./pharmacopoeia-owner-verification.tsv).
+For every row, compare the proposed material and every origin mapping against a lawfully
+held Chinese Pharmacopoeia 2025 Volume-I monograph.
+
+For each row:
+
+1. Record an authoritative page, section, or document locator; a transcription-mirror URL
+   is not sufficient.
+2. Confirm the monograph identity and every enumerated biological origin, including
+   qualifiers and open-set clauses.
+3. Set `owner_verification_status` to `PASS`, `FAIL`, `BLOCKED`, or `UNKNOWN` only.
+4. Record every mismatch in `discrepancy_notes`; do not silently edit the input manifests.
+
+The package can be promoted from `TRANSCRIBED_PENDING_OWNER` to `OWNER_VERIFIED` only when
+all 58 checklist rows are `PASS`, every evidence locator is non-empty, and the summed
+`expected_origin_rows` still equals the 98 origin rows in the manifest. Any `FAIL`,
+`BLOCKED`, or `UNKNOWN` keeps Gate P blocked.
+
+**Owner decision**: `UNKNOWN`; no lawfully held full text was found in the checked local
+download locations during this review.
+
+## D2 — Open Taraxacum clause (Gate P)
+
+The 2025 transcription contains an open legal statement represented as `Taraxacum spp.`.
+One convenient species MUST NOT be used to claim coverage for the open set.
+
+- Option A: provide an authoritative executable species list.
+- Option B: approve `UNRESOLVED_GROUP` and report one explicit unresolved legal-origin gap.
+
+**Conservative proposal**: Option B until an authoritative closed list exists.
+
+**Owner decision**: `UNKNOWN — Owner decision not yet provided`
+
+## D3 — Open Dendrobium clause (Gate P)
+
+The transcription enumerates four species and also preserves an open “近似种” clause as
+`Dendrobium spp.`. The four named species do not exhaust the open legal statement.
+
+- Option A: provide an authoritative executable list for the open clause.
+- Option B: approve `UNRESOLVED_GROUP` in addition to the four named species.
+
+**Conservative proposal**: Option B until an authoritative closed list exists.
+
+**Owner decision**: `UNKNOWN — Owner decision not yet provided`
+
+## D4 — Taraxacum borealisinense (Gate P)
+
+The pinned NCBI Taxonomy snapshot contains no exact name match. A guessed taxid or fuzzy
+match would make an unsupported biological assertion.
+
+- Option A: provide a curator-verified accepted name and taxid with evidence.
+- Option B: approve `UNRESOLVED_NAME` and retain it as an explicit gap.
+
+**Conservative proposal**: Option B for v1.0.0.
+
+**Owner decision**: `UNKNOWN — Owner decision not yet provided`
+
+## D5 — Dioscorea opposita / Chinese-yam nomenclature (Gate P)
+
+The pinned NCBI snapshot records two distinct usages:
+
+- taxid `55575`, *Dioscorea polystachya*: synonym “*Dioscorea opposita* auct., non
+  Thunb., 1784”, common names “Chinese yam” and “shan yao”;
+- taxid `569628`, *Dioscorea oppositifolia*: synonym “*Dioscorea opposita* Thunb., 1784”.
+
+Therefore a raw-name match to “*Dioscorea opposita*” is not safe. Approval of taxid 55575
+requires the Owner to confirm that the pharmacopoeial usage denotes Chinese yam rather than
+the strict Thunberg name.
+
+- Option A: approve proposed taxid `55575 / Dioscorea polystachya` with an authoritative
+  pharmacopoeial/nomenclatural locator.
+- Option B: reject the proposal and provide the correct mapping.
+- Option C: retain `CURATOR_REVIEW_REQUIRED`; Gate P remains blocked.
+
+**Owner decision**: `UNKNOWN — Owner decision not yet provided`
+
+## Gate transition
+
+- Gate S re-passed on 2026-08-13 after D0 was explicitly approved and recorded.
+- Gate P remains BLOCKED until D1–D5 are closed, the Plan is re-reviewed, and exact
+  tool/container versions are pinned.

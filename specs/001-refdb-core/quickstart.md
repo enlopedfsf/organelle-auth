@@ -6,7 +6,11 @@ This is a validation guide for the approved Plan, not an implementation script.
 
 - Repository toolchain from `docs/governance/toolchain.yml`.
 - Approved mini fixture under `assets/refdb/mini/`.
-- Owner pharmacopoeia subset manifest and complete diagnostic-pair citations before Gate P.
+- Owner verification of the 2025 Volume-I pharmacopoeia package and explicit decisions for
+  unresolved/open-group taxonomy records before Gate P. All five diagnostic-pair citations
+  are complete and recorded in the machine-readable relation manifest. The Owner approved
+  the C3 pair replacement and Gate S re-passed on 2026-08-13; Gate P remains blocked by the
+  independent Plan and pharmacopoeia preconditions.
 - Docker or another approved container profile.
 
 ## Validation sequence

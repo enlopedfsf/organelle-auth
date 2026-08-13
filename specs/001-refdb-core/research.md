@@ -36,6 +36,10 @@
 
 ## Decision 6: Diagnostic-pair evidence
 
-**Decision**: The five-pair fixture is Owner input. Two citations are recorded; three remain `TBD` and block Gate P until exact sources directly supporting the pair are supplied or the pair is replaced under C1.
+**Decision**: The five-pair fixture is Owner input. All five citations now directly support
+their recorded pair. The Owner approved replacement of the former fungal pair by the in-scope
+*Panax ginseng / P. notoginseng* complete-plastome relation on 2026-08-13; F1a Scope is
+unchanged. Machine-readable taxids, evidence types, and DOIs are recorded in
+`manifests/adulteration-relations.tsv`.
 
 **Rationale**: A vague citation cannot support an auditable gold-standard regression contract.
