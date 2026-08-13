@@ -3,7 +3,8 @@
 ## Pharmacopoeia Material
 
 药典药材正文实体。主键为稳定的 `material_id`，并固定 `edition`、`volume`、
-`monograph_name`、正文标识、目标细胞器、完整性 profile 与 Owner 核验状态。
+`monograph_name`、正文标识、目标细胞器与 Owner 核验状态。完整性 profile 不属于
+药材实体；它属于具体基原/候选记录。
 
 药材实体不直接充当覆盖单位。一个药材可以有多个合法基原；一个基原也可
 对应多个药材部位或正文。
@@ -16,6 +17,7 @@
 - 固定 taxonomy snapshot 下的 `taxid`、accepted name、rank 与 kingdom；
 - 原名到接受名的规范化状态；
 - 药典中的限定语，例如栽培品、药用部位或开放属级表述。
+- 该 taxon 的预期完整性 profile；候选 accession manifest 再钉住可执行 profile。
 
 `normalization_status` 受控词表：
 
@@ -54,7 +56,12 @@ Origin Mapping；回归候选获取同时消费 Origin Mapping 与 Adulteration 
 
 Required fields: stable `source_id`, `taxid`, accepted name, synonyms, original source
 name, author string, organelle type, source tier, sequence identifier, sequence checksum,
-source provenance, taxonomy snapshot, and admission disposition.
+source provenance, taxonomy snapshot, completeness profile/version, linked material IDs,
+role, and admission disposition.
+
+`source_tier` v1 词表：`REFSEQ_COMPLETE`（core）、提议的
+`GENBANK_COMPLETE_CURATED`（extension）、保留但拒绝的 `SRA_ASSEMBLED` 与
+`LONGREAD_CURATED`。未列出的值为 `BLOCKED`，不得自动归入 extension。
 
 ## Gate Result
 
@@ -71,9 +78,11 @@ excluded from usable products.
 
 ## Release
 
-Required fields: release version, build inputs, parameter file, toolchain manifest,
-taxonomy snapshot, source manifest, pharmacopoeia manifest checksums, record list,
-product checksums, gate summaries, regression result, and final publication status.
+Deterministic content fields: release version, frozen build-input checksums, parameter/profile
+versions, toolchain manifest, taxonomy snapshot, pharmacopoeia checksums, sorted record list,
+relative product checksums, gate summaries, regression result, and publication status.
+Runtime timestamp/host/executor fields belong to separate run provenance and are excluded
+from the release-content checksum.
 
 ## Product Classes
 

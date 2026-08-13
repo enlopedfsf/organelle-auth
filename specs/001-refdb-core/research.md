@@ -43,3 +43,37 @@ unchanged. Machine-readable taxids, evidence types, and DOIs are recorded in
 `manifests/adulteration-relations.tsv`.
 
 **Rationale**: A vague citation cannot support an auditable gold-standard regression contract.
+
+## Decision 7: Reference-builder entrypoint
+
+**Decision**: Add a named `REFDB_CORE` entrypoint with a frozen accession-manifest input.
+Do not route reference construction through the sample FASTQ/samplesheet workflow.
+
+**Rationale**: The two workflows have different input identities, validation schemas, and
+provenance; coupling them would make F1a fail before its own contract is evaluated.
+
+## Decision 8: Reproducibility boundary
+
+**Decision**: Separate canonical release content from run provenance as defined in
+`contracts/reproducibility.md`.
+
+**Rationale**: Wall-clock timestamps are legitimate provenance but cannot appear in the
+content-addressed manifest used by SC-002.
+
+## Decision 9: Plastome profiles
+
+**Decision**: Assign completeness profiles at taxon/candidate level and add
+`IRLC_PLASTOME` alongside standard and explicitly reduced-lineage profiles.
+
+**Rationale**: A medicinal material can have multiple origins, and legitimate complete
+plastomes in IR-lacking lineages cannot satisfy a universal paired-IR rule.
+
+## Decision 10: v1 usable source tiers
+
+**Decision**: Keep `REFSEQ_COMPLETE` as the core tier and propose
+`GENBANK_COMPLETE_CURATED` as a separately consumable extension tier. The extension tier is
+not effective until Gate P explicitly approves it; otherwise the v1 extension product is
+empty. SRA/long-read tiers remain reserved and rejected in F1a.
+
+**Rationale**: This preserves the core evidence boundary while giving the required extension
+product an explicit, reviewable policy rather than an implicit implementation choice.

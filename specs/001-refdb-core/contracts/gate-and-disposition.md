@@ -1,10 +1,25 @@
 # Gate and Disposition Contract
 
+**Owns HOW for**: REQ-004, REQ-005, REQ-014, REQ-015
+
 Gates 1–3 are candidate-record gates: source verification, sequence/annotation integrity,
 and contamination/misidentification screening. Gate 4 is release-level regression over the
 Owner-approved diagnostic-pair fixture. Candidate failures become `QUARANTINE` or
 `REJECTED` according to the disposition rules below; release-level regression failure is
 `BLOCKED` and prevents publication.
+
+## Gate 1 source verification
+
+Gate 1 consumes the frozen accession manifest defined in `accession-manifest.md`. It records
+the exact accession/version, source metadata, expected and observed checksums, taxonomy and
+organelle concordance, retrieval client/container, and operation status.
+
+- A complete, checksum-matching, concordant record proceeds to Gate 2.
+- An operational retrieval/parser/storage failure is `BLOCKED` and is retriable without a
+  biological disposition.
+- A successfully retrieved record with demonstrably wrong accession content, wrong
+  organelle, or irreconcilable source metadata is `REJECTED` with retained evidence.
+- Gate 1 MUST NOT substitute a different accession or silently accept a newer version.
 
 ## Gate 2 completeness profiles
 
@@ -23,6 +38,18 @@ Owner-approved diagnostic-pair fixture. Candidate failures become `QUARANTINE` o
   consistency checks selected and version-pinned in the implementation toolchain.
 - A missing major structural region or conserved-gene deficit without a documented
   lineage-specific exception is `QUARANTINE`, not silent admission.
+
+### `IRLC_PLASTOME`
+
+- Applies to a taxon explicitly assigned to the inverted-repeat-lacking clade profile.
+- Absence of one canonical IR copy MUST NOT fail completeness. The profile uses a pinned
+  IRLC conserved-gene/structure asset and lineage-aware length/annotation bounds.
+- The initial F1a assignments include the approved *Astragalus* and *Glycyrrhiza* origins;
+  complete plastomes in both genera are documented without the canonical paired IR
+  ([Astragalus evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC4761949/),
+  [Glycyrrhiza evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC10955637/)).
+- A novel taxon cannot enter this profile by inferred family membership alone; unsupported
+  assignment is `QUARANTINE` pending profile review.
 
 ### `REDUCED_PLASTOME`
 
@@ -43,6 +70,50 @@ Owner-approved diagnostic-pair fixture. Candidate failures become `QUARANTINE` o
 All completeness decisions MUST record profile name/version, tool versions, observed
 features, expected features, and disposition evidence. Plant mitochondrial records remain
 out of scope regardless of completeness.
+
+Completeness profile assignment belongs to the taxon/candidate record, not the medicinal-
+material row. A material with multiple origins may therefore map to more than one profile.
+
+## Gate 3 contamination and misidentification screening
+
+Gate 3 runs BLAST+ against a content-addressed animal-mitochondrial/plant-plastid panel and
+records query coverage, identity, bit score, expected taxid, best eligible taxids, competing
+hits, panel checksum, and parameter-profile version.
+
+The parameter profile MUST define, with no implicit defaults: minimum query coverage,
+minimum identity, eligible taxonomic ranks, best-hit tie/margin rule, low-complexity policy,
+and `QUARANTINE` versus `REJECTED` boundaries. Gate P remains `BLOCKED` until those numeric
+values pass positive, close-relative, mislabelled, contaminant, and no-hit fixtures. Tool
+availability alone cannot approve a threshold.
+
+- expected-taxid concordance with no disqualifying competitor may PASS;
+- an unresolved close competitor or no eligible hit is `QUARANTINE`;
+- a reproducible, high-confidence wrong-organelle or wrong-kingdom result is `REJECTED`;
+- panel absence, tool failure, or missing parameter value is operational `BLOCKED`.
+
+## Gate 4 fixed-difference regression
+
+Gate 4 consumes only admitted current-release records and the Owner-approved pair manifest.
+For each taxon group it uses all admitted records; implementation-time representative
+cherry-picking is forbidden. If either side has no admitted record, the release is `BLOCKED`.
+
+Circular records are normalized before whole-sequence alignment: choose the lexicographically
+smallest accession.version on the authentic side as the pair anchor; orient and rotate every
+other record to its deterministic highest-scoring BLAST+ anchor hit, with bit score, aligned
+length, accession, strand, and coordinate tie-breaks recorded. Then MAFFT aligns the normalized
+records using a pinned parameter profile.
+
+- A fixed SNP column contains only one unambiguous A/C/G/T allele within each taxon and a
+  different allele between taxa.
+- A fixed indel is one gap run present in every record of one taxon and absent from every
+  record of the other; the run must have the profile-defined number of unambiguous conserved
+  flanking columns on both sides.
+- Columns containing `N`, mixed within-taxon alleles, unanchored terminal gaps, or uncertain
+  alignment are non-evaluable and cannot prove distinction.
+- At least one evaluable fixed SNP/indel is PASS. Zero is FAIL and blocks publication.
+
+The alignment/parser profile, flank value, fixtures, and custom runtime digest are Gate P
+preconditions. Relationship DOI evidence cannot substitute for this release computation.
 
 ## Release-level propagation
 

@@ -1,5 +1,7 @@
 # Manifest Contract
 
+**Owns HOW for**: REQ-001, REQ-002, REQ-003, REQ-008, REQ-013
+
 ## Pharmacopoeia input package
 
 The concrete pharmacopoeia input is a package, not a single flat list:
@@ -10,6 +12,10 @@ The concrete pharmacopoeia input is a package, not a single flat list:
 3. `adulteration-relations.tsv`: evidence-backed taxon relations only.
 4. `scope-exclusions.tsv`: every reviewed but excluded item and its owning reason.
 5. `taxonomy-snapshot.yml`: taxonomy snapshot identity and checksums.
+
+The frozen NCBI candidate input is a separate accession manifest governed by
+`accession-manifest.md`; the pharmacopoeia package MUST NOT be used as an executable NCBI
+query at build time.
 
 The package MUST satisfy all of the following before it is approved:
 
@@ -26,6 +32,14 @@ The package MUST satisfy all of the following before it is approved:
 - all evidence relationships have two taxids and a resolvable DOI/standard reference;
 - all material rows are `OWNER_VERIFIED`; a transcription mirror alone is insufficient.
 
+Completeness profile is assigned on each origin/candidate record rather than on the
+medicinal-material row. The origin package may carry the approved profile expectation;
+the frozen accession manifest records the executable candidate profile.
+
+The origin-level profile is one of `ANIMAL_MITOGENOME`, `STANDARD_PLASTOME`,
+`IRLC_PLASTOME`, or an explicitly versioned reduced-lineage profile. Unknown values and
+unversioned reduced profiles are `BLOCKED`.
+
 Every taxid on either side of a `VERIFIED` adulteration relation MUST be included in the
 pinned acquisition requirements with its authentic/adulterant role. This does not make an
 adulterant a pharmacopoeial origin. If either side lacks an admissible reference, release
@@ -39,10 +53,12 @@ Gap reporting MUST deduplicate by accepted `taxid` while preserving the complete
 linked `material_id` values. It MUST emit unresolved origin statements separately and MUST
 NOT infer that a genus-level statement is covered by one arbitrary species.
 
-## Release MANIFEST
+## Release manifests
 
-The release MANIFEST MUST identify release version, build timestamp, input package
-checksums, taxonomy snapshot, toolchain versions, source-tier vocabulary, every retained
-record, every non-usable disposition, product paths, and checksums. A release is not
+The deterministic `CONTENT-MANIFEST.json` MUST identify release version, input package
+checksums, taxonomy snapshot, toolchain/profile versions, source-tier vocabulary, every
+retained record, every non-usable disposition, relative product paths, and checksums. The
+separate `RUN-PROVENANCE.json` owns timestamps and runtime context. Canonicalization and
+publication rules are authoritative in `reproducibility.md`. A release is not
 publishable if any candidate lacks a disposition, any product checksum is absent, or any
 required pharmacopoeia input is not Owner-verified.

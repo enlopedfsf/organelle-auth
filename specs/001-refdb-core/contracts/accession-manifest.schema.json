@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nf-co.re/herbauth/contracts/refdb-accession-manifest-rowset.schema.json",
+  "title": "F1a frozen accession manifest row set",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "$ref": "#/$defs/row"
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id",
+        "accession_version",
+        "expected_taxid",
+        "expected_name",
+        "organelle",
+        "completeness_profile",
+        "source_tier",
+        "role",
+        "material_ids",
+        "discovery_query_id",
+        "review_status",
+        "expected_genbank_sha256",
+        "expected_fasta_sha256"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^CAND-[A-Z0-9][A-Z0-9._-]*$"
+        },
+        "accession_version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]+\\.[0-9]+$"
+        },
+        "expected_taxid": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "expected_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organelle": {
+          "enum": [
+            "MITOCHONDRION",
+            "CHLOROPLAST"
+          ]
+        },
+        "completeness_profile": {
+          "oneOf": [
+            {
+              "enum": [
+                "ANIMAL_MITOGENOME",
+                "STANDARD_PLASTOME",
+                "IRLC_PLASTOME"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^REDUCED_PLASTOME:[A-Z0-9][A-Z0-9_]*_V[0-9]+$"
+            }
+          ]
+        },
+        "source_tier": {
+          "enum": [
+            "REFSEQ_COMPLETE",
+            "GENBANK_COMPLETE_CURATED",
+            "SRA_ASSEMBLED",
+            "LONGREAD_CURATED"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "pattern": "^(PHARMACOPOEIA_ORIGIN|DIAGNOSTIC_AUTHENTIC|DIAGNOSTIC_ADULTERANT)(\\|(PHARMACOPOEIA_ORIGIN|DIAGNOSTIC_AUTHENTIC|DIAGNOSTIC_ADULTERANT))*$"
+        },
+        "material_ids": {
+          "type": "string",
+          "pattern": "^$|^M[0-9]{3}(\\|M[0-9]{3})*$"
+        },
+        "discovery_query_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "expected_genbank_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "expected_fasta_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  }
+}

@@ -4,11 +4,17 @@
 
 **Input**: Feature specification from `specs/001-refdb-core/spec.md`
 
-**Plan Status**: BLOCKED — Gate S re-passed; Gate P awaits C2 revalidation and listed preconditions
+**Plan Status**: BLOCKED — C2 architecture revision drafted; Gate P awaits review and listed preconditions
 
 ## Summary
 
-F1a will build a governed `refdb v1.0.0` reference-library release for animal mitochondrial and plant chloroplast complete-genome candidates from a pinned NCBI manifest. The implementation will use Nextflow DSL2 for reproducible orchestration and nf-core conventions, with small version-pinned helper utilities for manifest normalization, gate evaluation, reports, and release verification. Large reference assets stay outside Git; CI consumes an approved mini library.
+F1a will build a governed `refdb v1.0.0` reference-library release for animal mitochondrial
+and plant chloroplast complete-genome candidates from a frozen accession manifest. A named
+Nextflow entrypoint, `REFDB_CORE`, separates the reference-data build from the existing
+sample/FASTQ workflow. Nextflow DSL2 provides reproducible orchestration and nf-core
+conventions; small version-pinned helpers implement deterministic manifest normalization,
+gate evaluation, reports, and release verification. Large assets stay outside Git and CI
+consumes a frozen mini fixture.
 
 The Plan must produce five Gate-P hard deliverables:
 
@@ -26,15 +32,23 @@ fungal pair with the in-scope *Panax ginseng / P. notoginseng* complete-plastome
 
 **Language/Version**: Nextflow DSL2 with Python helper utilities; exact tool/runtime versions pinned in the approved toolchain manifest before implementation.
 
-**Primary Dependencies**: nf-core modules where available; NCBI datasets/download tooling; sequence validation and comparison tools selected in research; containerized, version-pinned execution.
+**Primary Dependencies**: nf-core modules where available; Entrez Direct for exact versioned
+`nuccore` retrieval; SeqKit, MITOS2, BLAST+, and MAFFT as proposed in
+`reviews/toolchain-selection-draft.md`; every implementation process remains containerized
+and digest-pinned. Tool presence is not Gate P approval.
 
-**Storage**: Versioned filesystem release products with MANIFEST and checksums; large reference assets external to Git; mini fixtures under `assets/`.
+**Storage**: Versioned filesystem products with deterministic `CONTENT-MANIFEST.json`,
+separate `RUN-PROVENANCE.json`, checksums, and atomic same-filesystem publication; large
+reference assets external to Git; mini fixtures under `assets/refdb/`.
 
-**Testing**: nf-test pipeline/module tests, helper-unit tests, deterministic fixture tests, negative-path gate tests, release reproducibility checks, and `nf-core pipelines lint`.
+**Testing**: a dedicated `-entry REFDB_CORE` nf-test, module/helper tests, deterministic
+positive/negative gate fixtures, byte-reproducibility checks, profile-specific fixtures,
+`-profile test,docker`, and `nf-core pipelines lint`.
 
 **Target Platform**: Linux workstation and CI runners using Docker or an approved container profile.
 
-**Project Type**: nf-core Nextflow pipeline plus governed reference-data build and validation utilities.
+**Project Type**: nf-core Nextflow pipeline with separate named sample-analysis and governed
+reference-data-build entrypoints.
 
 **Performance Goals**: The approved mini library completes within CI resource limits; full release performance is reported and bounded by the Plan's resource profile rather than silently degraded.
 
@@ -45,6 +59,21 @@ monographs (49 plant, 9 animal) and 98 legal-origin rows. Coverage is computed o
 currently normalized unique species/infraspecies taxids, not over material or origin-row
 counts. Animal mitochondrial and plant chloroplast references are emitted with separate
 extension and quarantine products.
+
+## C2 Architecture Revision
+
+The seven Gate-P review findings are owned by the following HOW contracts. This Plan cites
+them rather than duplicating their normative details:
+
+| Finding | Owning artifact | C2 disposition |
+|---|---|---|
+| Sample-entrypoint conflict | `contracts/accession-manifest.md` | `REFDB_CORE` named entrypoint and conditional inputs defined |
+| Timestamp/checksum conflict | `contracts/reproducibility.md` | deterministic content manifest split from run provenance |
+| Missing frozen NCBI input contract | `contracts/accession-manifest.md` | discovery/build boundary and accession TSV schema defined |
+| Gates 1/3/4 not executable | `contracts/accession-manifest.md`, `contracts/gate-and-disposition.md` | algorithms and required parameter profiles defined; numeric Gate-3 calibration remains a Gate P blocker |
+| IR-lacking/reduced plastome misclassification | `contracts/gate-and-disposition.md`, `data-model.md` | profile moved to origin/candidate level; `IRLC_PLASTOME` added |
+| Product/mini/SOP contract too thin | `contracts/release-products.md`, `contracts/mini-and-operations.md` | directory, publication, barcode, fixture budget, and SOP checks defined |
+| Source-tier policy incomplete | `contracts/accession-manifest.md`, `contracts/release-products.md` | RefSeq core plus proposed curated-GenBank extension; Gate P must approve the extension tier |
 
 ## Constitution Check
 
@@ -58,9 +87,11 @@ extension and quarantine products.
 - PASS: Reference versions, taxonomy snapshot, containers, and source tiers are pinned or made explicit inputs.
 - PASS: Large assets remain outside Git; mini fixtures are bounded for CI.
 - PASS: DEC-001a, DEC-001b, and DEC-007 are honored.
+- PASS: Reference-data acquisition no longer depends on the sample FASTQ/samplesheet entrypoint.
+- PASS: Release-content reproducibility excludes runtime timestamps by contract.
 - BLOCKED for Gate P until the pharmacopoeia package is Owner-verified, its explicit
-  unresolved/open-group taxonomy records are decided, and exact tool versions are pinned in
-  the implementation toolchain record.
+  unresolved/open-group taxonomy records are decided, the C2 parameter/profile assets are
+  calibrated, and the proposed toolchain is approved.
 
 ## Requirement Mapping
 
@@ -99,10 +130,17 @@ specs/001-refdb-core/
 ├── reviews/
 │   ├── 2026-08-13-pharmacopoeia-manifest-review.md
 │   ├── owner-decision-packet.md
-│   └── pharmacopoeia-owner-verification.tsv
+│   ├── pharmacopoeia-owner-verification.tsv
+│   ├── toolchain-inventory.md
+│   ├── toolchain-selection-draft.md
+│   └── 2026-08-13-c2-plan-review.md
 ├── contracts/
+│   ├── accession-manifest.md
+│   ├── accession-manifest.schema.json
 │   ├── manifest-schema.md
 │   ├── gate-and-disposition.md
+│   ├── reproducibility.md
+│   ├── mini-and-operations.md
 │   └── release-products.md
 └── quickstart.md
 ```
@@ -112,6 +150,7 @@ specs/001-refdb-core/
 ```text
 main.nf
 workflows/herbauth.nf
+workflows/refdb_core.nf
 modules/local/refdb/
 ├── acquire_ncbi/
 ├── normalize_records/
@@ -128,6 +167,7 @@ bin/
 assets/refdb/
 ├── mini/
 ├── schemas/
+├── profiles/
 └── fixtures/
 conf/modules.config
 tests/
@@ -137,7 +177,10 @@ tests/
 docs/governance/refdb-operations.md
 ```
 
-**Structure Decision**: Keep orchestration in the existing nf-core workflow, place reusable pipeline-specific steps under `modules/local/refdb/`, and keep deterministic data transformations in executable `bin/` helpers. No reference database is committed; only schemas and small test fixtures are tracked.
+**Structure Decision**: Keep the existing sample-analysis entrypoint intact and add the
+named `REFDB_CORE` entrypoint plus `workflows/refdb_core.nf`. Reusable steps live under
+`modules/local/refdb/`; deterministic transformations live in executable `bin/` helpers.
+No reference database is committed; only schemas, profiles, and small fixtures are tracked.
 
 ## Testing Strategy
 
@@ -145,12 +188,20 @@ docs/governance/refdb-operations.md
 - Use positive and negative fixtures for each candidate gate, including suspected NUMT, malformed sequence, taxonomy conflict, missing source, and quarantine preservation.
 - Run a release-level regression fixture over all five diagnostic pairs; any failing pair blocks publication.
 - Run two builds from identical fixture inputs and compare release-content checksums.
-- Run mini-library end-to-end under the CI profile, nf-test, and `nf-core pipelines lint`.
+- Assert `REFDB_CORE` accepts the accession manifest without a samplesheet and the default
+  sample workflow still rejects invalid sample input independently.
+- Run the mini library end-to-end within the CPU/memory/time/output limits in
+  `contracts/mini-and-operations.md`, then run `nf-core pipelines lint`.
 - Verify scope exclusions: no SRA ingestion, no plant mitochondrial product, no sample-layer analysis, and no HiFi execution.
 
 ## Risks and Mitigations
 
 - **Taxonomy drift**: pin and record taxonomy snapshot; preserve original and synonym names.
+- **Entrypoint coupling**: keep reference and sample schemas conditional and test both named paths.
+- **Circular-sequence rotation**: normalize orientation/rotation before Gate-4 alignment and
+  preserve the deterministic anchor evidence.
+- **Lineage-specific plastomes**: assign versioned profiles at taxon/candidate level; unknown
+  profile assignments quarantine rather than falling back to `STANDARD_PLASTOME`.
 - **Incomplete or mislabelled references**: fail admission or quarantine with evidence; never silently promote.
 - **Release mutability**: publish through a temporary build area, verify checksums, then atomically finalize a versioned directory.
 - **Open pharmacopoeia origins**: preserve open genus-level clauses as `UNRESOLVED_GROUP`;
@@ -172,5 +223,12 @@ Gate P cannot pass until:
 
 1. The 2025 Volume-I pharmacopoeia material/origin package is Owner-verified, its schema is
    accepted, and all unresolved/open-group/curator-review mappings have an explicit decision.
-2. Exact versions/builds for NCBI acquisition, taxonomy snapshot, sequence validation, comparison tools, containers, Nextflow, and nf-test are recorded.
-3. The five hard deliverables above are reviewed and have no unresolved critical findings.
+2. A frozen versioned accession manifest is supplied, schema-valid, and reviewed; live
+   discovery is not accepted as a release input.
+3. The taxonomy archive, completeness/profile assets, barcode profile, Gate-3 numeric
+   parameter profile, Gate-4 parser/flank profile, mini fixture, and their checksums are fixed.
+4. The proposed `GENBANK_COMPLETE_CURATED` extension tier is explicitly approved or rejected.
+5. Exact tools, builds, containers, and custom-runtime digests are approved, and a
+   representative container smoke test is PASS; operational Docker failure remains BLOCKED.
+6. The C2 contracts and all five original hard deliverables receive independent review with
+   zero unresolved critical findings.
