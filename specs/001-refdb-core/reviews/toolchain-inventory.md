@@ -26,6 +26,23 @@ No environment was created or modified during this inventory.
 | Java runtime | OpenJDK | 17.0.18-internal | host runtime evidence only |
 | Python runtime | Python | 3.11.14 | host runtime evidence only |
 
+## Container-registry evidence
+
+The official Python helper base was inspected directly from Docker Hub for `linux/amd64`
+using the local Skopeo client and the configured foreign-network proxy. The first request
+succeeded and reported:
+
+- immutable reference:
+  `docker.io/library/python:3.11.14-slim-bookworm@sha256:65a93d69fa75478d554f4ad27c85c1e69fa184956261b4301ebaf6dbb0a3543d`;
+- platform: `linux/amd64`;
+- image environment version: `PYTHON_VERSION=3.11.14`;
+- upstream Python source SHA-256:
+  `8d3ed8ec5c88c1c95f5e558612a725450d2452813ddad5e58fdb1a53b1209b78`.
+
+This pins only the base runtime. It does not prove that the final project helper image has
+locked parser/schema dependencies, nor does it replace a smoke test of the built helper
+image. Those remain Gate-P blockers.
+
 ## Acquisition findings
 
 The Datasets executable is not a clean pin: `/home/iris-hp/miniconda3/bin/datasets`
@@ -100,8 +117,9 @@ The following Gate-P choices remain unresolved:
 4. Owner/reviewer choice between governing the exact local content-addressed taxonomy
    candidate above or obtaining a source-backed replacement, followed by a normalization
    rerun and mapping-diff review.
-5. Exact container digest for the custom deterministic parser/runtime and any selected PGA
-   path; host availability is not sufficient.
+5. Dependency lock and final built-image digest for the custom deterministic helper based
+   on the verified Python image, plus any selected PGA path; a base-image or host-runtime
+   pin is not sufficient.
 6. A successful representative Docker/container smoke test in an environment where the
    Snap daemon is reachable.
 
