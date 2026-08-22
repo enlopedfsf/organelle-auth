@@ -73,7 +73,7 @@ them rather than duplicating their normative details:
 | Gates 1/3/4 not executable | `contracts/accession-manifest.md`, `contracts/gate-and-disposition.md` | algorithms and required parameter profiles defined; numeric Gate-3 calibration remains a Gate P blocker |
 | IR-lacking/reduced plastome misclassification | `contracts/gate-and-disposition.md`, `data-model.md` | profile moved to origin/candidate level; `IRLC_PLASTOME` added |
 | Product/mini/SOP contract too thin | `contracts/release-products.md`, `contracts/mini-and-operations.md` | directory, publication, barcode, fixture budget, and SOP checks defined |
-| Source-tier policy incomplete | `contracts/accession-manifest.md`, `contracts/release-products.md` | RefSeq core plus proposed curated-GenBank extension; Gate P must approve the extension tier |
+| Source-tier policy incomplete | `contracts/accession-manifest.md`, `contracts/release-products.md` | RefSeq-only core plus Owner-approved curated-GenBank extension; same Gates 1–3 and curator review |
 
 ## Constitution Check
 
@@ -219,16 +219,17 @@ No reference database is committed; only schemas, profiles, and small fixtures a
 
 ## Gate P Preconditions
 
-Gate P cannot pass until:
+Gate P cannot pass until (fail-closed status):
 
-1. The 2025 Volume-I pharmacopoeia material/origin package is Owner-verified, its schema is
+1. **BLOCKED** — The 2025 Volume-I pharmacopoeia material/origin package is Owner-verified, its schema is
    accepted, and all unresolved/open-group/curator-review mappings have an explicit decision.
-2. A frozen versioned accession manifest is supplied, schema-valid, and reviewed; live
+2. **BLOCKED** — A frozen versioned accession manifest is supplied, schema-valid, and reviewed; live
    discovery is not accepted as a release input.
-3. The taxonomy archive, completeness/profile assets, barcode profile, Gate-3 numeric
+3. **BLOCKED** — The taxonomy archive, completeness/profile assets, barcode profile, Gate-3 numeric
    parameter profile, Gate-4 parser/flank profile, mini fixture, and their checksums are fixed.
-4. The proposed `GENBANK_COMPLETE_CURATED` extension tier is explicitly approved or rejected.
-5. Exact tools, builds, containers, and custom-runtime digests are approved, and a
+4. **PASS** — `GENBANK_COMPLETE_CURATED` is Owner-approved as the v1 extension tier; its same Gates 1–3
+   and curator-review admission rule is recorded, while core remains `REFSEQ_COMPLETE`-only.
+5. **BLOCKED** — Exact tools, builds, containers, and custom-runtime digests are approved, and a
    representative container smoke test is PASS; operational Docker failure remains BLOCKED.
-6. The C2 contracts and all five original hard deliverables receive independent review with
+6. **BLOCKED** — The C2 contracts and all five original hard deliverables receive independent review with
    zero unresolved critical findings.

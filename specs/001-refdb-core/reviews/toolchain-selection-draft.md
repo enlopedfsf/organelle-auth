@@ -86,9 +86,10 @@ installation, or approve Gate P.
 
 ## Remaining decisions before toolchain approval
 
-1. Approve either the exact content-addressed local taxonomy candidate documented in the
-   inventory (and its governed external-storage URI) or a source-backed replacement. Then
-   rerun normalization and review the mapping diff; do not edit only the snapshot hashes.
+1. **Owner decision applied** — the content-addressed taxonomy archive SHA-256 and governed
+   external-storage URI are approved and recorded. The source URL remains `UNKNOWN`; it MUST
+   be supplied and recorded, and normalization/mapping-diff evidence MUST be rerun before
+   Gate P. Editing only snapshot hashes is prohibited.
 2. Approve the standard-plastome conserved-feature set and the versioned
    `Gastrodia elata` reduced profile assets.
 3. Define and validate Gate-3 similarity/taxonomic-concordance thresholds against positive,

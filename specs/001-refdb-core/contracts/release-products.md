@@ -27,9 +27,9 @@ count; absence of any declared product path is `FAIL`.
 ## Product admission
 
 - Core contains only `REFSEQ_COMPLETE` candidates with Gates 1–3 PASS.
-- Extension contains only an explicitly Gate-P-approved extension tier with Gates 1–3 PASS.
-  The proposed v1 tier is `GENBANK_COMPLETE_CURATED`; if it is not approved, extension is
-  structurally present and empty.
+- Extension contains only the approved `GENBANK_COMPLETE_CURATED` tier with the same
+  candidate Gates 1–3 PASS and explicit curator review. Core remains
+  `REFSEQ_COMPLETE`-only.
 - Quarantine retains every non-usable candidate and evidence but is never mixed into core or
   extension FASTA.
 - Rejected records retain metadata/evidence; retaining raw sequence is permitted only when

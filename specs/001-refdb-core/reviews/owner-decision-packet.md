@@ -1,6 +1,6 @@
 # F1a Owner Decision Packet
 
-**Status**: BLOCKED — D0 PASS; D1–D5 UNKNOWN; Gate P BLOCKED
+**Status**: BLOCKED — D0 PASS; D1 BLOCKED; D2–D5 PASS; technical Gate P preconditions remain open
 
 This packet separates Gate S re-approval from the additional inputs required for Gate P.
 An Agent may prepare evidence and proposed dispositions but MUST NOT mark an Owner decision
@@ -55,7 +55,7 @@ One convenient species MUST NOT be used to claim coverage for the open set.
 
 **Conservative proposal**: Option B until an authoritative closed list exists.
 
-**Owner decision**: `UNKNOWN — Owner decision not yet provided`
+**Owner decision**: `PASS — Option B approved by Owner, 2026-08-14`
 
 ## D3 — Open Dendrobium clause (Gate P)
 
@@ -67,7 +67,7 @@ The transcription enumerates four species and also preserves an open “近似�
 
 **Conservative proposal**: Option B until an authoritative closed list exists.
 
-**Owner decision**: `UNKNOWN — Owner decision not yet provided`
+**Owner decision**: `PASS — Option B approved by Owner, 2026-08-14`
 
 ## D4 — Taraxacum borealisinense (Gate P)
 
@@ -79,7 +79,7 @@ match would make an unsupported biological assertion.
 
 **Conservative proposal**: Option B for v1.0.0.
 
-**Owner decision**: `UNKNOWN — Owner decision not yet provided`
+**Owner decision**: `PASS — mapping approved by Owner, 2026-08-14`
 
 ## D5 — Dioscorea opposita / Chinese-yam nomenclature (Gate P)
 
@@ -98,10 +98,38 @@ the strict Thunberg name.
 - Option B: reject the proposal and provide the correct mapping.
 - Option C: retain `CURATOR_REVIEW_REQUIRED`; Gate P remains blocked.
 
-**Owner decision**: `UNKNOWN — Owner decision not yet provided`
+**Owner decision**: `PASS — mapping approved by Owner, 2026-08-14`
 
 ## Gate transition
 
 - Gate S re-passed on 2026-08-13 after D0 was explicitly approved and recorded.
-- Gate P remains BLOCKED until D1–D5 are closed, the Plan is re-reviewed, and exact
-  tool/container versions are pinned.
+- Gate P remains BLOCKED because D1 is not supplied and the independent technical
+  preconditions in the Plan remain open.
+
+## Owner Decision Record — 2026-08-14
+
+The Owner resolved the prior governance conflict as follows:
+
+1. Diagnostic pair 3 remains *Panax ginseng / Panax notoginseng*. The request to restore
+   the fungal pair is revoked as stale information and is not a change instruction.
+2. Diagnostic pair 4 retains DOI `10.1016/j.foodchem.2017.02.136`. The alternative
+   `.132` citation is a transcription error and is void.
+3. D1 remains `BLOCKED` pending the Owner's absolute path to a lawfully held Chinese
+   Pharmacopoeia 2025 Volume-I file.
+4. D2 and D3 are approved as `UNRESOLVED_GROUP`: only explicitly named species enter
+   confirmed origins; “同属数种/近似种” is `OPEN_GROUP` and is not silently expanded;
+   F6 reports detection of another congeneric species as “开放基原组检出”.
+5. D4 is approved as the three-layer mapping: original name `Taraxacum borealisinense
+   Kitam.`, accepted name `Taraxacum sinicum Kitag.`, taxid `524209`, supported by the
+   FOC/Chinese nomenclatural revision and NCBI Taxonomy.
+6. D5 is approved as the misuse-name mapping: `Dioscorea opposita Thunb.` (long-standing
+   misuse) → `Dioscorea polystachya Turcz., 1837`, taxid `55575`; retain the exact
+   qualifier `Dioscorea opposita auct., non Thunb., 1784` and distinguish it from true
+   *D. opposita* Thunb. (Indian origin, not Chinese yam).
+7. `GENBANK_COMPLETE_CURATED` is approved as the v1 extension tier. It must pass the same
+   candidate Gates 1–3, publish only to extension, and never relax `REFSEQ_COMPLETE`
+   purity for core.
+8. The taxonomy snapshot with archive SHA-256
+   `282039aafa6b5294a11b2685174fd6faf63c7a1a309d907bc5952c23ad02c286` is approved for
+   governed external storage under `refdb/snapshots/`. The acquisition date is recorded;
+   the source URL remains `UNKNOWN` until supplied and therefore remains a Gate P blocker.

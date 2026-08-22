@@ -21,8 +21,8 @@ M012	1	连翘	Forsythia suspensa	126418	Forsythia suspensa	SPECIES	PLANT		EXACT	
 M013	1	忍冬	Lonicera japonica	105884	Lonicera japonica	SPECIES	PLANT		EXACT	STANDARD_PLASTOME
 M014	1	菊	Chrysanthemum morifolium	41568	Chrysanthemum x morifolium	SPECIES	PLANT		SYNONYM	STANDARD_PLASTOME
 M015	1	蒲公英	Taraxacum mongolicum	90037	Taraxacum mongolicum	SPECIES	PLANT		EXACT	STANDARD_PLASTOME
-M015	2	碱地蒲公英	Taraxacum borealisinense			SPECIES	PLANT		UNRESOLVED_NAME	STANDARD_PLASTOME
-M015	3	同属数种植物	Taraxacum spp.	49743	Taraxacum	GENUS	PLANT	open legal group	UNRESOLVED_GROUP	STANDARD_PLASTOME
+M015	2	碱地蒲公英	Taraxacum borealisinense Kitam.	524209	Taraxacum sinicum Kitag.	SPECIES	PLANT	FOC/国标学名修订；原始名→accepted name；NCBI Taxonomy id=524209	SYNONYM	STANDARD_PLASTOME
+M015	3	同属数种植物	Taraxacum spp.	49743	Taraxacum	GENUS	PLANT	OPEN_GROUP；仅药典点名物种进入 confirmed；F6：开放基原组检出	UNRESOLVED_GROUP	STANDARD_PLASTOME
 M016	1	菘蓝	Isatis indigotica	3242077	Isatis indigotica	SPECIES	PLANT		EXACT	STANDARD_PLASTOME
 M017	1	丹参	Salvia miltiorrhiza	226208	Salvia miltiorrhiza	SPECIES	PLANT		EXACT	STANDARD_PLASTOME
 M018	1	黄连	Coptis chinensis	261450	Coptis chinensis	SPECIES	PLANT	味连	EXACT	STANDARD_PLASTOME
@@ -41,11 +41,11 @@ M023	1	金钗石斛	Dendrobium nobile	94219	Dendrobium nobile	SPECIES	PLANT	cult
 M023	2	霍山石斛	Dendrobium huoshanense	154293	Dendrobium huoshanense	SPECIES	PLANT	cultivated	EXACT	STANDARD_PLASTOME
 M023	3	鼓槌石斛	Dendrobium chrysotoxum	161865	Dendrobium chrysotoxum	SPECIES	PLANT	cultivated	EXACT	STANDARD_PLASTOME
 M023	4	流苏石斛	Dendrobium fimbriatum	117953	Dendrobium fimbriatum	SPECIES	PLANT	cultivated	EXACT	STANDARD_PLASTOME
-M023	5	同属植物近似种	Dendrobium spp.	37818	Dendrobium	GENUS	PLANT	open legal group	UNRESOLVED_GROUP	STANDARD_PLASTOME
+M023	5	同属植物近似种	Dendrobium spp.	37818	Dendrobium	GENUS	PLANT	OPEN_GROUP；仅药典点名物种进入 confirmed；F6：开放基原组检出	UNRESOLVED_GROUP	STANDARD_PLASTOME
 M024	1	宁夏枸杞	Lycium barbarum	112863	Lycium barbarum	SPECIES	PLANT		EXACT	STANDARD_PLASTOME
 M025	1	五味子	Schisandra chinensis	50507	Schisandra chinensis	SPECIES	PLANT	北五味子	EXACT	STANDARD_PLASTOME
 M026	1	山茱萸	Cornus officinalis	16906	Cornus officinalis	SPECIES	PLANT		EXACT	STANDARD_PLASTOME
-M027	1	薯蓣	Dioscorea opposita	55575	Dioscorea polystachya	SPECIES	PLANT	Chinese-yam usage; nomenclatural conflict requires Owner confirmation	CURATOR_REVIEW_REQUIRED	STANDARD_PLASTOME
+M027	1	薯蓣	Dioscorea opposita Thunb.	55575	Dioscorea polystachya Turcz., 1837	SPECIES	PLANT	误用名→正名；Dioscorea opposita auct., non Thunb., 1784；NCBI Taxonomy id=55575；不得与真正 D. opposita Thunb. 混淆	SYNONYM	STANDARD_PLASTOME
 M028	1	地黄	Rehmannia glutinosa	99300	Rehmannia glutinosa	SPECIES	PLANT		EXACT	STANDARD_PLASTOME
 M029	1	白术	Atractylodes macrocephala	265785	Atractylodes macrocephala	SPECIES	PLANT		EXACT	STANDARD_PLASTOME
 M030	1	茅苍术	Atractylodes lancea	41486	Atractylodes lancea	SPECIES	PLANT		EXACT	STANDARD_PLASTOME

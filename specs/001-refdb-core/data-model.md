@@ -59,7 +59,7 @@ name, author string, organelle type, source tier, sequence identifier, sequence 
 source provenance, taxonomy snapshot, completeness profile/version, linked material IDs,
 role, and admission disposition.
 
-`source_tier` v1 词表：`REFSEQ_COMPLETE`（core）、提议的
+`source_tier` v1 词表：`REFSEQ_COMPLETE`（core）、已批准的
 `GENBANK_COMPLETE_CURATED`（extension）、保留但拒绝的 `SRA_ASSEMBLED` 与
 `LONGREAD_CURATED`。未列出的值为 `BLOCKED`，不得自动归入 extension。
 

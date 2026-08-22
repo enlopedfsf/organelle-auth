@@ -64,13 +64,14 @@ key uniqueness across objects.
 ## Source-tier decision
 
 - `REFSEQ_COMPLETE`: eligible for the v1 core product after Gates 1–3 PASS.
-- `GENBANK_COMPLETE_CURATED`: proposed v1 extension tier; eligible only for the extension
-  product after the same Gates 1–3 PASS and explicit curator review.
+- `GENBANK_COMPLETE_CURATED`: approved v1 extension tier; eligible only for the extension
+  product after the same candidate Gates 1–3 PASS and explicit curator review. Its
+  admission MUST NOT relax the `REFSEQ_COMPLETE`-only core product.
 - `SRA_ASSEMBLED` and `LONGREAD_CURATED`: reserved interface values; F1a MUST reject them as
   v1 build inputs with an explicit out-of-scope disposition.
 
-Gate P must explicitly approve or reject `GENBANK_COMPLETE_CURATED`. If rejected, the v1
-extension product remains present but empty; the implementation MUST NOT invent another tier.
+No other source tier may be invented. `SRA_ASSEMBLED` and `LONGREAD_CURATED` remain
+reserved and rejected for F1a v1 inputs.
 
 ## Gate-1 acquisition boundary
 

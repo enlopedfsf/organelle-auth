@@ -10,3 +10,9 @@ toolchain:
   date_installed: "2026-08-12"
   notes:
     prek: "nf-core create 后处理缺失，operational issue，待补装"
+    taxonomy_snapshot:
+      archive_sha256: "282039aafa6b5294a11b2685174fd6faf63c7a1a309d907bc5952c23ad02c286"
+      acquisition_date: "2026-08-13"
+      external_storage_uri: "refdb/snapshots/"
+      source_url: "UNKNOWN"
+      status: "BLOCKED — Owner must supply source URL before Gate P"
