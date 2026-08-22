@@ -4,9 +4,11 @@
 |---|---|---|---|
 | D1 pharmacopoeia verification | DEFERRED | Owner decision | `manifests/pharmacopoeia-verification.yml` |
 | Frozen accession manifest | BLOCKED | operational / NCBI query evidence insufficient | `evidence/accession-manifest-freeze-2026-08-22.md` |
+| Network reachability | PASS | — | `evidence/network-root-cause-2026-08-22.md` |
+| NCBI datasets organelle query | BLOCKED | other / endpoint-query mismatch | `evidence/ncbi-datasets-retry-2026-08-22.md` |
 | nf-core version | PASS | — | `evidence/nfcore-version-and-list-2026-08-22.md` |
 | nf-core pipeline list archive | BLOCKED | operational / proxy handshake | `evidence/nfcore-version-and-list-2026-08-22.md` |
-| Docker smoke test | BLOCKED | operational / Snap-DBus | `evidence/docker-smoke-2026-08-22.md` |
+| Docker smoke test | BLOCKED | operational / Snap-DBus | `evidence/docker-retry-2026-08-22.md` |
 | Parameter/profile/mini checksums | BLOCKED | other / governed assets missing | `evidence/mini-fixture-2026-08-22.md` |
 | Mini fixture | BLOCKED | other / sequence inputs missing | `evidence/mini-fixture-2026-08-22.md` |
 
