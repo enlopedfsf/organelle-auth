@@ -34,6 +34,10 @@ The accession manifest is not yet frozen, so this evidence MUST NOT be promoted 
 `PASS`. Classification: `operational` prerequisite missing (frozen manifest), not a biological
 rejection.
 
+Owner continuation rule (2026-08-22): once the accession manifest is frozen, execute the
+normal Gate-1 workflow. If NCBI does not accept `Olivierus martensii`, retain the name in the
+synonym layer; do not classify that taxonomy-layer outcome as a failure.
+
 ## Evidence hash
 
 This file is hashed after commit and recorded in the Gate P evidence index.

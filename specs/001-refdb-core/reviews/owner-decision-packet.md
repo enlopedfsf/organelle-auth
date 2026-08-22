@@ -143,3 +143,7 @@ The Owner resolved the prior governance conflict as follows:
   change its taxid, accepted name, scope, or completeness profile.
 - Fungal candidates such as the Cordyceps pair may be listed in the first SOP intake
   candidates only; they MUST NOT enter the F1a v1.0.0 release scope.
+- M057 Gate-1 continuation is approved: after the accession manifest is frozen, run the
+  normal Gate-1 workflow and retain the result. If NCBI does not designate `Olivierus
+  martensii` as the accepted name, record it in the synonym layer under the taxonomy
+  normalization strategy; this condition is not a failure.
