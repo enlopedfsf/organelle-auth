@@ -133,3 +133,13 @@ The Owner resolved the prior governance conflict as follows:
    `282039aafa6b5294a11b2685174fd6faf63c7a1a309d907bc5952c23ad02c286` is approved for
    governed external storage under `refdb/snapshots/`. The acquisition date is recorded;
    the source URL remains `UNKNOWN` until supplied and therefore remains a Gate P blocker.
+
+## Conditional Owner Approval Record — 2026-08-22
+
+- The Owner conditionally approves all 98 origin mappings across 58 medicinal materials.
+- M057 (`Buthus martensii` → `Olivierus martensii`, taxid `34649`) MUST receive an
+  executable Gate-1 machine verification with retained evidence before Gate P.
+- M031 receives the C0 orthographic-variant annotation `mayuen / ma-yuen`; this does not
+  change its taxid, accepted name, scope, or completeness profile.
+- Fungal candidates such as the Cordyceps pair may be listed in the first SOP intake
+  candidates only; they MUST NOT enter the F1a v1.0.0 release scope.

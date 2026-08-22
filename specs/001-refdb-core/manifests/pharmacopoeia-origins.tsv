@@ -50,7 +50,7 @@ M028	1	地黄	Rehmannia glutinosa	99300	Rehmannia glutinosa	SPECIES	PLANT		EXACT
 M029	1	白术	Atractylodes macrocephala	265785	Atractylodes macrocephala	SPECIES	PLANT		EXACT	STANDARD_PLASTOME
 M030	1	茅苍术	Atractylodes lancea	41486	Atractylodes lancea	SPECIES	PLANT		EXACT	STANDARD_PLASTOME
 M030	2	北苍术	Atractylodes chinensis	69404	Atractylodes chinensis	SPECIES	PLANT		EXACT	STANDARD_PLASTOME
-M031	1	薏米	Coix lacryma-jobi var. mayuen	714458	Coix lacryma-jobi var. ma-yuen	VARIETY	PLANT		SYNONYM	STANDARD_PLASTOME
+M031	1	薏米	Coix lacryma-jobi var. mayuen	714458	Coix lacryma-jobi var. ma-yuen	VARIETY	PLANT	orthographic variant: mayuen / ma-yuen	SYNONYM	STANDARD_PLASTOME
 M032	1	橘	Citrus reticulata	85571	Citrus reticulata	SPECIES	PLANT	includes cultivated varieties	EXACT	STANDARD_PLASTOME
 M033	1	阳春砂	Amomum villosum	199627	Wurfbainia villosa	SPECIES	PLANT		SYNONYM	STANDARD_PLASTOME
 M033	2	绿壳砂	Amomum villosum var. xanthioides	252870	Wurfbainia villosa var. xanthioides	VARIETY	PLANT		SYNONYM	STANDARD_PLASTOME
