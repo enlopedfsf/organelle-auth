@@ -1,0 +1,7 @@
+verification_status: PENDING_AUTHORITATIVE_TEXT
+scope: pharmacopoeia-materials.tsv and pharmacopoeia-origins.tsv
+release_label_before_d1: v1.0.0-rc
+formal_release_label: v1.0.0
+prohibited_claim: "verified against pharmacopoeia"
+allowed_claim: "pending authoritative verification"
+owner_decision_date: 2026-08-22

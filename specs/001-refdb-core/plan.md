@@ -89,9 +89,8 @@ them rather than duplicating their normative details:
 - PASS: DEC-001a, DEC-001b, and DEC-007 are honored.
 - PASS: Reference-data acquisition no longer depends on the sample FASTQ/samplesheet entrypoint.
 - PASS: Release-content reproducibility excludes runtime timestamps by contract.
-- BLOCKED for Gate P until the pharmacopoeia package is Owner-verified, its explicit
-  unresolved/open-group taxonomy records are decided, the C2 parameter/profile assets are
-  calibrated, and the proposed toolchain is approved.
+- Gate P remains BLOCKED pending deferred D1 authoritative verification, the C2
+  parameter/profile assets, and technical evidence; D1 does not block implementation start.
 
 ## Requirement Mapping
 
@@ -221,8 +220,8 @@ No reference database is committed; only schemas, profiles, and small fixtures a
 
 Gate P cannot pass until (fail-closed status):
 
-1. **BLOCKED** — The 2025 Volume-I pharmacopoeia material/origin package is Owner-verified, its schema is
-   accepted, and all unresolved/open-group/curator-review mappings have an explicit decision.
+1. **DEFERRED** — D1 pharmacopoeia verification is deferred by Owner. The package remains
+   provisional and formal `v1.0.0` publication is blocked until manual verification.
 2. **BLOCKED** — A frozen versioned accession manifest is supplied, schema-valid, and reviewed; live
    discovery is not accepted as a release input.
 3. **BLOCKED** — The taxonomy archive, completeness/profile assets, barcode profile, Gate-3 numeric

@@ -2,7 +2,8 @@
 
 - **法定基线**：《中华人民共和国药典》2025 年版一部；自 2025-10-01 起施行。
 - **官方版本证据**：[国家药监局、国家卫生健康委 2025 年第 29 号公告](https://www.gov.cn/zhengce/zhengceku/202503/content_7015682.htm)。
-- **当前状态**：`BLOCKED_FOR_OWNER_VERIFICATION`。C3 鉴别对替换已于 2026-08-13
+- **VERIFICATION_STATUS**：`PENDING_AUTHORITATIVE_TEXT`（映射清单及相关 MANIFEST/gap 字段均为 provisional）。
+- **当前状态**：`DEFERRED_FOR_OWNER_VERIFICATION`。C3 鉴别对替换已于 2026-08-13
   获 Owner 批准且 Gate S 重新 PASS；条目正文来自 2025 版逐条转录镜像，尚须 Owner 对照合法持有
   的药典正文确认；镜像不是治理权威。
 - **范围**：58 个 F1a 范围内药材条目（植物 49、动物 9），拆分为 98 条法定基原映射。

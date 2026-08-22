@@ -1,6 +1,6 @@
 # F1a Owner Decision Packet
 
-**Status**: BLOCKED — D0 PASS; D1 BLOCKED; D2–D5 PASS; technical Gate P preconditions remain open
+**Status**: BLOCKED — D0 PASS; D1 DEFERRED; D2–D5 PASS; technical Gate P preconditions remain open
 
 This packet separates Gate S re-approval from the additional inputs required for Gate P.
 An Agent may prepare evidence and proposed dispositions but MUST NOT mark an Owner decision
@@ -42,8 +42,9 @@ all 58 checklist rows are `PASS`, every evidence locator is non-empty, and the s
 `expected_origin_rows` still equals the 98 origin rows in the manifest. Any `FAIL`,
 `BLOCKED`, or `UNKNOWN` keeps Gate P blocked.
 
-**Owner decision**: `UNKNOWN`; no lawfully held full text was found in the checked local
-download locations during this review.
+**Owner decision**: `DEFERRED` — the authoritative 2025 Volume-I text is currently
+unavailable. Until completed, pharmacopoeia mappings and related manifest/gap fields are
+provisional; any pre-verification release may only use `v1.0.0-rc`.
 
 ## D2 — Open Taraxacum clause (Gate P)
 
@@ -103,8 +104,8 @@ the strict Thunberg name.
 ## Gate transition
 
 - Gate S re-passed on 2026-08-13 after D0 was explicitly approved and recorded.
-- Gate P remains BLOCKED because D1 is not supplied and the independent technical
-  preconditions in the Plan remain open.
+- Gate P remains BLOCKED because D1 is `DEFERRED` and the independent technical
+  preconditions in the Plan remain open; this does not block F1a implementation start.
 
 ## Owner Decision Record — 2026-08-14
 
@@ -114,8 +115,8 @@ The Owner resolved the prior governance conflict as follows:
    the fungal pair is revoked as stale information and is not a change instruction.
 2. Diagnostic pair 4 retains DOI `10.1016/j.foodchem.2017.02.136`. The alternative
    `.132` citation is a transcription error and is void.
-3. D1 remains `BLOCKED` pending the Owner's absolute path to a lawfully held Chinese
-   Pharmacopoeia 2025 Volume-I file.
+3. D1 is now `DEFERRED` pending the Owner's later access to a lawfully held Chinese
+   Pharmacopoeia 2025 Volume-I file; formal `v1.0.0` publication remains gated on it.
 4. D2 and D3 are approved as `UNRESOLVED_GROUP`: only explicitly named species enter
    confirmed origins; “同属数种/近似种” is `OPEN_GROUP` and is not silently expanded;
    F6 reports detection of another congeneric species as “开放基原组检出”.
@@ -147,3 +148,13 @@ The Owner resolved the prior governance conflict as follows:
   normal Gate-1 workflow and retain the result. If NCBI does not designate `Olivierus
   martensii` as the accepted name, record it in the synonym layer under the taxonomy
   normalization strategy; this condition is not a failure.
+
+## D1 Deferral Record — 2026-08-22
+
+- D1 is `DEFERRED`, not `PASS` or `FAIL`.
+- The Owner will perform final manual comparison against the lawfully held 2025 Volume-I
+  text before formal `refdb v1.0.0` publication.
+- Required comparison items are original names, legal origins, open-group clauses,
+  `Taraxacum borealisinense`, `Dioscorea opposita`, and the M031 orthographic variant.
+- Before completion, use only “pending authoritative verification”; do not claim “verified
+  against pharmacopoeia”. A pre-verification release is `v1.0.0-rc`.
