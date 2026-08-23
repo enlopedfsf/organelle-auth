@@ -3,9 +3,12 @@ taxonomy:
   snapshot_label: "2026-08-13-governed-taxdump"
   snapshot_basis: "content-addressed taxdump archive"
   archive_sha256: "282039aafa6b5294a11b2685174fd6faf63c7a1a309d907bc5952c23ad02c286"
+  source_url: "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz"
+  observed_download_date: "2026-08-23"
+  observed_download_sha256: "9dd8a5a76cef57b7685d1ce1719ab08d9679365ca46a36d8c3299b8a633025bb"
+  hash_reconciliation_status: "BLOCKED — observed download differs from Owner-approved archive hash; Owner selection required"
   external_storage_uri: "refdb/snapshots/"
   acquisition_date: "2026-08-13"
-  source_url: "UNKNOWN"
   normalization_date: "2026-08-14"
   caveats:
     - "Taraxacum borealisinense Kitam. is mapped to Taraxacum sinicum Kitag., taxid 524209, under the approved nomenclatural revision."
