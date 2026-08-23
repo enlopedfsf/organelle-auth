@@ -4,6 +4,10 @@ toolchain:
   nf_core_tools: "4.1.0"
   nextflow: "26.04.6"
   entrez_direct: "24.0"
+  docker:
+    distribution: "docker-ce"
+    version: "29.7.2"
+    installation: "apt official source"
   presets: []
   extensions: []
   canon: "not-installed"
@@ -17,3 +21,5 @@ toolchain:
       external_storage_uri: "refdb/snapshots/"
       source_url: "UNKNOWN"
       status: "BLOCKED — Owner must supply source URL before Gate P"
+    known_limitations:
+      - "docker.service autostart previously failed, suspected snap residue conflict; daemon currently runs normally on host, autostart remains an operations observation and does not block Gate P"

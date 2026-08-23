@@ -1,0 +1,16 @@
+role	taxid	accession	organelle_type	title
+DIAG-1A	4054	NC_006290.1	plastome	Panax ginseng chloroplast, complete genome
+DIAG-1B	44588	NC_027456.1	plastome	Panax quinquefolius chloroplast, complete genome
+DIAG-2A	108544	NC_024728.1	plastome	Fritillaria cirrhosa chloroplast, complete genome
+DIAG-2B	108546	NC_034368.1	plastome	Fritillaria thunbergii chloroplast, complete genome
+DIAG-3A	44586	NC_026447.1	plastome	Panax notoginseng chloroplast, complete genome
+DIAG-3B	4054	NC_006290.1	plastome	Panax ginseng chloroplast, complete genome
+DIAG-4A	82528	NC_041460.1	plastome	Crocus sativus chloroplast, complete genome
+DIAG-4B	4222	NC_030783.1	plastome	Carthamus tinctorius chloroplast, complete genome
+DIAG-5A	34875	NC_020746.1	mito	Saiga tatarica isolate KOLN mitochondrion, complete genome
+DIAG-5B	9925	NC_005044.2	mito	Capra hircus isolate V07-146 mitochondrion, complete genome
+PHARM-1	4054	NC_006290.1	plastome	Panax ginseng chloroplast, complete genome
+PHARM-2	44586	NC_026447.1	plastome	Panax notoginseng chloroplast, complete genome
+PHARM-3	108544	NC_024728.1	plastome	Fritillaria cirrhosa chloroplast, complete genome
+PHARM-4	4222	NC_030783.1	plastome	Carthamus tinctorius chloroplast, complete genome
+PHARM-5	34875	NC_020746.1	mito	Saiga tatarica isolate KOLN mitochondrion, complete genome
