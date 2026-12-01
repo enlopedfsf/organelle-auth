@@ -4,14 +4,14 @@
 
 ## 信息架构（去哪找什么）
 
-| 问题 | 去处 |
-|---|---|
+| 问题                    | 去处                                                     |
+| ----------------------- | -------------------------------------------------------- |
 | pipeline 现在实际做什么 | `docs/specs/*.md`（行为事实来源，索引见 `docs/SPEC.md`） |
-| 冻结的需求与科学依据 | `docs/specification/总方案_v1.1.1.md`（不可原地改写） |
-| 重大决策及其理由 | `DECISIONS.md` → `docs/decisions/<topic>.md` |
-| 冻结的实验证据（M4 等） | `docs/evidence/`（sha256 manifest 校验） |
-| 工具准入/假设登记 | `registries/tools.yaml`、`registries/hypotheses.yaml` |
-| 阈值与 policy pack | `policies/`、`assets/reason_codes.yaml` |
+| 冻结的需求与科学依据    | `docs/specification/总方案_v1.1.1.md`（不可原地改写）    |
+| 重大决策及其理由        | `DECISIONS.md` → `docs/decisions/<topic>.md`             |
+| 冻结的实验证据（M4 等） | `docs/evidence/`（sha256 manifest 校验）                 |
+| 工具准入/假设登记       | `registries/tools.yaml`、`registries/hypotheses.yaml`    |
+| 阈值与 policy pack      | `policies/`、`assets/reason_codes.yaml`                  |
 
 冲突处理：specs 现行状态为准；分歧必须写成 ADR，**禁止静默覆盖任何一方**。
 

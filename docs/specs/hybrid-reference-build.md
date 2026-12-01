@@ -1,8 +1,11 @@
 # hybrid-reference-build Specification
 
 ## Purpose
+
 Defines an evidence-first hybrid reference-build capability that combines a frozen long-read structural candidate with parallel short-read polishing/evidence routes while preserving experimental status and authentication decision boundaries.
+
 ## Requirements
+
 ### Requirement: Frozen hybrid inputs and provenance
 
 Each hybrid evaluation SHALL freeze the plant or animal taxon route, specimen identity, B0/R1 backbones, recruited long reads, deterministic 80/20 paired-short-read split products, reference/policy/tool versions, command parameters, split rule and salt, input sizes, and SHA256 checksums before polishing begins. Mates SHALL remain together, and the held-out set SHALL NOT be used for polishing, mask construction, or parameter tuning. A run MUST fail before polishing when required files are missing, empty, unreadable, unpaired, overlapping across split sets, or checksum-inconsistent (DATA-001, DATA-002, DATA-004, REL-001).

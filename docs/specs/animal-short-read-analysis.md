@@ -1,8 +1,11 @@
 # animal-short-read-analysis Specification
 
 ## Purpose
+
 定义动物短读长（DNBSEQ）样本的线粒体组装、read-back 证据与 NUMT 风险筛查子流程及其组装阶段状态输出，作为 M2 的数据生产半（M2-①）。判定逻辑（reference-first identify）由 M2-② 在本域追加；本变更只到 `stage = assembly_qc`，`decision = NOT_APPLICABLE`。M2-① maximally 复用 M1 植物分支（QC_SHORT 的 fastp、ASSEMBLY_QC 的 read-back、status 模型），只新增动物特有部分。
+
 ## Requirements
+
 ### Requirement: 动物短读长组装（ANIMAL_SR_ASSEMBLY，MitoFinder 路线）
 
 `taxon_group = animal` 且有短读长、`targets ⊇ {mitome}` 的样本 SHALL 经显式路由（§3.3 / DATA-006）进入与植物相同的 `QC_SHORT`（nf-core `fastp`，参数与 experimental-only 规则同植物）清洗，然后进入 `ANIMAL_SR_ASSEMBLY`。组装 SHALL 按方法学 §3.3/§4.3 适配短读长执行：先用 `minimap2 -x sr` 对一组 circumscribed 线粒体参考（多参考）提取候选线粒体 reads——单一参考可能漏掉高度分化的控制区 D-loop，而 D-loop 恰是动物药鉴定的高变区（§4.3），再以 MitoFinder（工具准入 `mitofinder_mitoz`，CONDITIONAL，dnbseq）组装 + 注释 + 基因排序标准化（§3.3）。MitoFinder 的算法/运行参数是工具算法参数（§9.3，登记于 tool registry），不是科学验收阈值；科学参数逐字对齐方法学。本地输出适配模块 SHALL 按 ①→② 接口合同路径命名并判定环化：单环状 contig → `CANDIDATE`，scaffold/线性 → `DRAFT`。系统 MUST NOT 因期望线粒体为环状而强行闭环——未环化时输出 scaffold 并标 `DRAFT`（§3.6 / SCI-005）。模块 SHALL 输出线粒体 FASTA、注释、组装图与 `versions.yml`。

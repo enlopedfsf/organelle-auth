@@ -12,18 +12,18 @@
 
 ## Spec 域索引
 
-| 域 | 内容 |
-|---|---|
-| [scope-routing-and-input](specs/scope-routing-and-input.md) | 三 entry 鉴定范围、显式路由原则、输入数据合同 |
-| [plant-short-read-analysis](specs/plant-short-read-analysis.md) | 植物短读长组装 + identify（M1） |
-| [plant-long-read-analysis](specs/plant-long-read-analysis.md) | 植物长读长（ONT/CycloneSEQ）评估、拓扑证据标准 |
-| [animal-short-read-analysis](specs/animal-short-read-analysis.md) | 动物短读长线粒体组装、NUMT 风险（M2，MitoFinder 路线） |
-| [animal-long-read-analysis](specs/animal-long-read-analysis.md) | 动物 ONT 招募诊断、实验组装对比 |
-| [hybrid-reference-build](specs/hybrid-reference-build.md) | M4 混合参考构建：冻结输入、六臂对比、路由选择、CANDIDATE 封顶 |
-| [evidence-decision-and-status](specs/evidence-decision-and-status.md) | 证据组合判定、机器可读状态模型、"无法判定"是合法输出 |
-| [asset-tool-and-policy](specs/asset-tool-and-policy.md) | 工具准入分级、policy pack、占位阈值必须留痕 |
-| [provenance-and-release](specs/provenance-and-release.md) | 运行审计包、发布门禁、禁止无痕覆盖已发布版本 |
-| [validation-and-go-no-go](specs/validation-and-go-no-go.md) | 工程/科学验证分离、CycloneSEQ 转移验证、盲样框架 |
+| 域                                                                    | 内容                                                          |
+| --------------------------------------------------------------------- | ------------------------------------------------------------- |
+| [scope-routing-and-input](specs/scope-routing-and-input.md)           | 三 entry 鉴定范围、显式路由原则、输入数据合同                 |
+| [plant-short-read-analysis](specs/plant-short-read-analysis.md)       | 植物短读长组装 + identify（M1）                               |
+| [plant-long-read-analysis](specs/plant-long-read-analysis.md)         | 植物长读长（ONT/CycloneSEQ）评估、拓扑证据标准                |
+| [animal-short-read-analysis](specs/animal-short-read-analysis.md)     | 动物短读长线粒体组装、NUMT 风险（M2，MitoFinder 路线）        |
+| [animal-long-read-analysis](specs/animal-long-read-analysis.md)       | 动物 ONT 招募诊断、实验组装对比                               |
+| [hybrid-reference-build](specs/hybrid-reference-build.md)             | M4 混合参考构建：冻结输入、六臂对比、路由选择、CANDIDATE 封顶 |
+| [evidence-decision-and-status](specs/evidence-decision-and-status.md) | 证据组合判定、机器可读状态模型、"无法判定"是合法输出          |
+| [asset-tool-and-policy](specs/asset-tool-and-policy.md)               | 工具准入分级、policy pack、占位阈值必须留痕                   |
+| [provenance-and-release](specs/provenance-and-release.md)             | 运行审计包、发布门禁、禁止无痕覆盖已发布版本                  |
+| [validation-and-go-no-go](specs/validation-and-go-no-go.md)           | 工程/科学验证分离、CycloneSEQ 转移验证、盲样框架              |
 
 ## 历史沿革
 

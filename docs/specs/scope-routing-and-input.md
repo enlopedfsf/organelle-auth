@@ -1,8 +1,11 @@
 # scope-routing-and-input Specification
 
 ## Purpose
+
 定义中药材细胞器基因组鉴定系统的鉴定范围、显式路由原则与输入数据合同，确保分析意图、生物学目标与数据可得性三者不被样本描述或文件扩展名隐式推断。
+
 ## Requirements
+
 ### Requirement: 三 entry workflow 范围与明确非目标
 
 The system SHALL declare exactly three analysis entry workflows — `REFERENCE_BUILD`, `IDENTIFY`, `VALIDATE`. 首版核心实现 MUST NOT 包含炮制品 mini-barcode、复方、metabarcoding、靶向捕获或 qPCR/dPCR 定量的可执行生产模块（§1.2）。任何保留的扩展接口 MUST 标注其准入须经独立 OpenSpec change。

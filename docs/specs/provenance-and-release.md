@@ -1,8 +1,11 @@
 # provenance-and-release Specification
 
 ## Purpose
+
 定义每次运行的最小审计包、参考级序列归档清单与发布门禁，使任何正式结论都能从 Requirement ID 追溯到代码、测试、验证记录与 release 资产，并禁止无痕覆盖已发布版本。
+
 ## Requirements
+
 ### Requirement: 每次运行最小审计包
 
 每次正式运行 SHALL 产出最小审计包，至少包含 input samplesheet、normalized samplesheet、params/configs、pipeline version 与 commit、Nextflow version、tool versions、container digests、reference/policy/compatibility IDs、checksums、trace/timeline/report/DAG、per-sample status JSON、evidence bundle、final report（§16.3）。

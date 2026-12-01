@@ -1,8 +1,11 @@
 # validation-and-go-no-go Specification
 
 ## Purpose
+
 定义工程验证与科学验证的分离原则、CycloneSEQ 转移验证与盲样 Go/No-Go 框架，确保工具与阈值的准入始终由独立证据驱动，且验证集绝不反向污染被验证对象。
+
 ## Requirements
+
 ### Requirement: 工程测试与科学验证分离
 
 工程测试（证明代码按合同运行）与科学验证（证明方法在声明适用范围内可接受）MUST 分离（§13.1）。nf-test MUST NOT 替代盲样正确率、错误谱、诊断位点验证或正交实验。

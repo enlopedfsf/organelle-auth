@@ -1,8 +1,11 @@
 # animal-long-read-analysis Specification
 
 ## Purpose
+
 Defines auditable animal ONT recruitment diagnostics, experimental assembly comparison, repeat-copy evidence review, and closeout governance while preserving strict separation from authentication decisions.
+
 ## Requirements
+
 ### Requirement: Animal recruitment diagnostics are evidence-first and taxon-specific
 
 The animal long-read route SHALL audit the frozen bounded input and existing recruitment evidence before changing any parameter or rerunning assembly. Diagnostic results MUST report MAPQ-0, read-identity deduplication, alignment spans, sequence complexity, and comparison with the frozen M2-① anchor. Plant recruitment parameters MUST NOT be reused as animal defaults without a separately evidenced decision (SCI-001, SCI-005, ENG-POL-001).
