@@ -2,15 +2,14 @@
 
 ## Introduction
 
-This document describes the output produced by the pipeline. Most of the plots are taken from the MultiQC report, which summarises results at the end of the pipeline.
+This document describes the outputs actually produced by the implemented routes of `enlopedfsf/organelleauth`.
 
-The directories listed below will be created in the results directory after the pipeline has finished. All paths are relative to the top-level results directory.
-
-<!-- TODO nf-core: Write this documentation describing your workflow's output -->
+> [!NOTE]
+> MultiQC aggregation is **not** wired in `workflows/organelleauth.nf` (`multiqc_report` is emitted as an empty channel), and `FastQC` is not used (short-read QC uses `fastp`). Machine-readable status JSONs conforming to [`assets/schema_status.json`](../assets/schema_status.json) are the primary per-sample outputs.
 
 ## Canonical output and report locations
 
-The fixed local launcher publishes all ordinary runs under:
+The fixed local launcher ([`scripts/run_organelleauth_fixed.sh`](../scripts/run_organelleauth_fixed.sh)) publishes runs under `runs/output/`:
 
 ```text
 runs/output/
@@ -19,52 +18,88 @@ runs/output/
 │   ├── execution_timeline_latest.html
 │   ├── execution_trace_latest.txt
 │   ├── pipeline_dag_latest.html
-│   └── params_latest.json
-├── plant_long_read_evaluation/
-├── plant_sr_assembly/
-└── animal_sr_assembly/
+│   ├── params_latest.json
+│   └── software_versions.yml
+├── plant_sr_assembly/<sample_id>/
+│   ├── <sample_id>.assembly_qc.status.json
+│   └── <sample_id>.identify.status.json        # when analysis_mode=identify
+├── animal_sr_assembly/<sample_id>/
+│   └── <sample_id>.assembly_qc.status.json
+├── animal_sr_identify/<sample_id>/             # when analysis_mode=identify
+│   └── <sample_id>.identify.status.json
+└── plant_long_read_evaluation/                 # isolated experimental pilot outputs
 ```
 
-Nextflow task scratch and resume data are kept separately in `runs/work/`. The technical
-method reports generated for project review remain in `docs/reports/`; they are not mixed
-with per-run execution reports.
+Nextflow task scratch and resume data are kept separately in `runs/work/`. Technical reports generated for project review remain in `docs/reports/`, and frozen audit evidence remains in `docs/evidence/`.
 
 ## Pipeline overview
 
-The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes data using the following steps:
+The main workflow ([`workflows/organelleauth.nf`](../workflows/organelleauth.nf)) routes samples explicitly from `samplesheet.csv` (`DATA-006`) into the following implemented stages:
 
-- [FastQC](#fastqc) - Raw read QC
-- [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
-- [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
+- [Short-read QC (`QC_SHORT`)](#short-read-qc-qc_short) - Read trimming and filtering with `fastp`
+- [Plant short-read assembly & QC](#plant-short-read-assembly--qc) - `GetOrganelle` + `minimap2` read-back + status emission
+- [Animal short-read assembly & QC](#animal-short-read-assembly--qc) - Mitochondrial read baiting + `MitoFinder` + read-back + `NUMT_RISK_SCREEN`
+- [Identification (`IDENTIFY`)](#identification-identify) - Reference-pack alignment, callable-region/diagnostic-site evaluation, and `DECISION_ENGINE`
+- [Plant long-read pilot (experimental)](#plant-long-read-pilot-experimental) - Isolated reference-first recruitment, `Flye` subset assembly, and structural/homopolymer evidence
+- [Standalone M4 hybrid evaluation (`m4_hybrid.nf`)](#standalone-m4-hybrid-evaluation-m4_hybridnf) - Separate polishing comparison entrypoint (`CANDIDATE` ceiling only)
+- [Pipeline information](#pipeline-information) - Nextflow execution reports and software versions
 
-### FastQC
+### Short-read QC (`QC_SHORT`)
 
-<details markdown="1">
-<summary>Output files</summary>
+Shared by both plant and animal short-read routes using `fastp`. Cleaned reads feed downstream assembly and read-back QC; raw/trimmed QC artifacts follow the process `publishDir` convention under `fastp/` unless excluded.
 
-- `fastqc/`
-  - `*_fastqc.html`: FastQC report containing quality metrics.
-  - `*_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
-
-</details>
-
-[FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) gives general quality metrics about your sequenced reads. It provides information about the quality score distribution across your reads, per base sequence content (%A/T/G/C), adapter contamination and overrepresented sequences. For further reading and documentation see the [FastQC help pages](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/).
-
-### MultiQC
+### Plant short-read assembly & QC
 
 <details markdown="1">
 <summary>Output files</summary>
 
-- `multiqc/`
-  - `multiqc_report.html`: a standalone HTML file that can be viewed in your web browser.
-  - `multiqc_data/`: directory containing parsed statistics from the different tools used in the pipeline.
-  - `multiqc_plots/`: directory containing static images from the report in various formats.
+- `plant_sr_assembly/<sample_id>/`
+  - `<sample_id>.assembly_qc.status.json`: Stage `assembly_qc` contract JSON (`decision=NOT_APPLICABLE`, `assembly_grade=DRAFT`/`NOT_APPLICABLE`).
+  - Staged plastome/nrDNA assembly FASTA, GFA graph, and read-back BAM/depth/flagstat summaries.
 
 </details>
 
-[MultiQC](http://multiqc.info) is a visualization tool that generates a single HTML report summarising all samples in your project. Most of the pipeline QC results are visualised in the report and further statistics are available in the report data directory.
+Assembles plastome (`embplant_pt`) and optional nrDNA (`embplant_nr`) targets with `GetOrganelle`, maps clean reads back with `minimap2 -x sr`, and evaluates depth/flagstat via `samtools`.
 
-Results generated by MultiQC collate pipeline QC from supported tools e.g. FastQC. The pipeline has special steps which also allow the software versions to be reported in the MultiQC output for future traceability. For more information about how to use MultiQC reports, see <http://multiqc.info>.
+### Animal short-read assembly & QC
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `animal_sr_assembly/<sample_id>/`
+  - `<sample_id>.assembly_qc.status.json`: Stage `assembly_qc` contract JSON (`decision=NOT_APPLICABLE`), carrying `NUMT_RISK_SUSPECTED` warnings when triggered.
+  - Staged mitogenome assembly, MitoFinder annotation/info, and read-back BAM/depth/flagstat summaries.
+
+</details>
+
+Extracts mitochondrial-like reads against bait references, assembles with `MitoFinder` (`-o 5 --megahit` default), runs read-back alignment, and executes `NUMT_RISK_SCREEN` (coverage heterogeneity + multi-mapping screening signal, not confirmation).
+
+### Identification (`IDENTIFY`)
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `plant_sr_assembly/<sample_id>/<sample_id>.identify.status.json` (plant)
+- `animal_sr_identify/<sample_id>/<sample_id>.identify.status.json` (animal)
+
+</details>
+
+Triggered only for short-read samples with `analysis_mode=identify`. Loads the declared `reference_pack_id`, aligns the assembled organelle sequence to the reference, evaluates callable regions and diagnostic sites, and emits `AUTHENTIC` / `NON_AUTHENTIC` / `INCONCLUSIVE` via `DECISION_ENGINE`. When `policy_pack_id` leaves thresholds null (such as production-null packs), `DECISION_ENGINE` emits `INCONCLUSIVE` with `THRESHOLD_NOT_CONFIGURED`.
+
+### Plant long-read pilot (experimental)
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `plant_long_read_evaluation/<process>/`: Recruitment manifests, target-gate statuses, `Flye` subset assembly, structural/IR-closure evidence, and homopolymer run-length spectra.
+
+</details>
+
+Runs `PLANT_LONG_READ_REFERENCE_FIRST` when `analysis_mode=long_read_pilot`, `taxon_group=plant`, and long reads are present. Outputs are isolated from `IDENTIFY` and `DECISION_ENGINE`. Per `DECISIONS.md` D4, `PMAT2` (`pmat2_subset_comparator`) is retired (`DROP`) and disabled by default in policy (`COMPARATOR_DISABLED`).
+
+### Standalone M4 hybrid evaluation (`m4_hybrid.nf`)
+
+Executed via `nextflow run m4_hybrid.nf` (not imported by `workflows/organelleauth.nf`). Publishes arm outputs, lifted core BEDs, held-out edit ledgers, and `.metrics.json` records under `m4_hybrid_evaluation/`. All candidates are capped at `assembly_grade=CANDIDATE`, `status=INCONCLUSIVE`, and `decision=NOT_APPLICABLE`.
 
 ### Pipeline information
 
@@ -72,11 +107,10 @@ Results generated by MultiQC collate pipeline QC from supported tools e.g. FastQ
 <summary>Output files</summary>
 
 - `pipeline_info/`
-  - Reports generated by Nextflow: `execution_report.html`, `execution_timeline.html`, `execution_trace.txt` and `pipeline_dag.dot`/`pipeline_dag.svg`.
-  - Reports generated by the pipeline: `pipeline_report.html`, `pipeline_report.txt` and `software_versions.yml`. The `pipeline_report*` files will only be present if the `--email` / `--email_on_fail` parameter's are used when running the pipeline.
-  - Reformatted samplesheet files used as input to the pipeline: `samplesheet.valid.csv`.
-  - Parameters used by the pipeline run: `params.json`.
+  - Nextflow reports: `execution_report_*.html`, `execution_timeline_*.html`, `execution_trace_*.txt`, `pipeline_dag_*.html` (or `.dot`/`.svg`).
+  - `params_*.json`: Parameters used by the pipeline run.
+  - `software_versions.yml`: Versions collected from executed processes.
 
 </details>
 
-[Nextflow](https://docs.seqera.io/platform-cloud/reports/overview) provides excellent functionality for generating various reports relevant to the running and execution of the pipeline. This will allow you to troubleshoot errors with the running of the pipeline, and also provide you with other information such as launch commands, run times and resource usage.
+[Nextflow](https://docs.seqera.io/platform-cloud/reports/overview) generates execution traces and resource usage reports for reproducibility and debugging.
