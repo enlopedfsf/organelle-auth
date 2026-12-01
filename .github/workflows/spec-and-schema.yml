@@ -1,6 +1,7 @@
 name: spec-and-schema
-# T0 (M0): OpenSpec validate + JSON/YAML schema sanity + Requirement traceability
-# matrix integrity. (总方案 v1.1.1 §14.1 / §12.7 Lean M0)
+# T0 static gates: JSON/YAML schema sanity + registry/contract integrity
+# (former OpenSpec validation removed with the OpenSpec machinery; behavior
+# contracts now live in docs/specs/ and are enforced by review + CI below).
 on:
   push:
     branches: [master, dev]
@@ -14,16 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install OpenSpec
-        run: npm install -g @fission-ai/openspec@latest
-
-      - name: OpenSpec validate
-        run: openspec validate --all --strict --no-interactive
 
       - name: M3 reference-first T1 contracts
         run: python3 -m unittest -v tests/test_organelle_lr_evidence.py

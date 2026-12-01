@@ -8,6 +8,11 @@ markdownPlugin: checklist
 Hi there!
 Thanks for taking an interest in improving enlopedfsf/organelleauth.
 
+> **本项目实际工作流（单人轻量流程，优先于下文 nf-core 通用流程）**：
+> 见根目录 [`AGENTS.md`](../AGENTS.md)。要点：行为事实来源是 `docs/specs/`；
+> 重大决策记 `DECISIONS.md`；证据全量冻结只在出结论与打 tag 两个时刻做；
+> 分支寿命以天计，git 历史即归档。以下为 nf-core 通用贡献指南，供参考。
+
 This page describes the recommended nf-core way to contribute to both enlopedfsf/organelleauth and nf-core pipelines in general, including:
 
 - [General contribution guidelines](#general-contribution-guidelines): common procedures or guides across all nf-core pipelines.

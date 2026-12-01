@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).parents[1]
-RESULTS = ROOT / "openspec/changes/m4-reference-grade-and-audit/evidence/results"
+RESULTS = ROOT / "docs/evidence/m4-reference-grade-audit/results"
 
 
 def test_candidate_ceiling_and_blockers():

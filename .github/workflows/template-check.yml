@@ -23,7 +23,7 @@ jobs:
               *) echo "missing required file: $f"; exit 1 ;;
             esac
           done
-          for d in workflows modules subworkflows conf assets tests openspec; do
+          for d in workflows modules subworkflows conf assets tests docs; do
             test -d "$d" || { echo "missing required directory: $d"; exit 1; }
           done
           echo "template structure ok"

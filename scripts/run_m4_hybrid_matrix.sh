@@ -2,10 +2,10 @@
 set -euo pipefail
 
 PROJECT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-CHANGE_DIR="$PROJECT_DIR/openspec/changes/archive/2026-08-13-m4-hybrid-backbone-and-polish"
-MANIFEST="$CHANGE_DIR/MANIFEST.sha256"
-INPUT_MANIFEST="$CHANGE_DIR/evidence/execution-inputs.json"
-RUN_ROOT=/home/iris-hp/Project/organelle-auth-ci-fix/runs
+EVIDENCE_DIR="$PROJECT_DIR/docs/evidence/m4-hybrid-backbone-and-polish"
+MANIFEST="$EVIDENCE_DIR/MANIFEST.sha256"
+INPUT_MANIFEST="$EVIDENCE_DIR/evidence/execution-inputs.json"
+RUN_ROOT="$PROJECT_DIR/runs"
 OUTDIR="$RUN_ROOT/output/m4-hybrid-backbone-and-polish/matrix-v1"
 WORKDIR="$RUN_ROOT/work/m4-hybrid-backbone-and-polish/matrix-v1"
 METADIR="$OUTDIR/run-metadata"

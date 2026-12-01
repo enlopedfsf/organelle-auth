@@ -6,7 +6,8 @@
 // → DECISION_ENGINE (决策 1 matrix + 决策 2 null defense) → EMIT_IDENTIFY_STATUS (stage=identify).
 //
 // ① outputs are read-only inputs; nothing in ① is regenerated. The frozen ①→② interface contract
-// lives at openspec/changes/archive/2026-08-09-plant-short-read-assembly-evidence/design.md §1-4.
+// lives at docs/specs/plant-short-read-analysis.md (applied spec; original design in git
+// history: openspec/changes/archive/2026-08-09-plant-short-read-assembly-evidence/design.md §1-4).
 //
 
 include { LOAD_REFERENCE_PACK         } from '../../../modules/local/load_reference_pack/main'

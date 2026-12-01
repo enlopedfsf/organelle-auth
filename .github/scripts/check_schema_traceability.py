@@ -9,12 +9,11 @@ Checks:
   2. assets/schema_input.json is a valid JSON Schema; the valid samplesheet fixture
      passes and the truth-field fixture is rejected (DATA-003).
   3. assets/schema_status.json is valid; the 3 §5.5 enum sets are closed.
-  4. Requirement traceability matrix integrity (bidirectional vs specs).
-  5. registries/tools.yaml: 14 §8.3 candidates + 7 PROHIBITED, each PROHIBITED with
+  4. registries/tools.yaml: 14 §8.3 candidates + 7 PROHIBITED, each PROHIBITED with
      reason + re_evaluation_trigger; spot-check no tier inflated.
-  6. PROHIBITED tools do not appear in modules/ or conf/ (cheap T0 grep).
-  7. registries/hypotheses.yaml: state machine + full HYP-DNA-001 (two-metric).
-  8. policies/tcm-plant-experimental.yaml thresholds all null; compatibility manifest
+  5. PROHIBITED tools do not appear in modules/ or conf/ (cheap T0 grep).
+  6. registries/hypotheses.yaml: state machine + full HYP-DNA-001 (two-metric).
+  7. policies/tcm-plant-experimental.yaml thresholds all null; compatibility manifest
      framework present (§10.3).
 """
 import csv
@@ -65,7 +64,7 @@ def check_parse():
         if os.path.exists(f):
             load_json(f)
     yaml_files = [
-        "openspec/config.yaml", "openspec/traceability.yaml", ".nf-core.yml",
+        ".nf-core.yml",
         "assets/reason_codes.yaml", "registries/tools.yaml", "registries/hypotheses.yaml",
         "policies/tcm-plant-experimental.yaml", "assets/compatibility_manifest.yaml",
     ]
@@ -101,23 +100,6 @@ def check_status_schema():
     assert {"REFERENCE", "DRAFT", "CANDIDATE", "NOT_APPLICABLE"} <= set(props["assembly_grade"]["enum"])
     assert {"AUTHENTIC", "NON_AUTHENTIC", "INCONCLUSIVE", "NOT_APPLICABLE"} <= set(props["decision"]["enum"])
     print("schema_status.json ok (3 enum sets)")
-
-
-def check_traceability():
-    m = load_yaml("openspec/traceability.yaml")
-    ids = [r["id"] for r in m["requirements"]]
-    assert len(ids) == len(set(ids)), "duplicate Requirement IDs in matrix"
-    domains = set(m["spec_domains"])
-    for r in m["requirements"]:
-        assert r["spec_domain"] in domains, f"{r['id']} unknown spec_domain"
-    reqid = re.compile(r"\b(?:SCI|DATA|TEST|REL)-\d{3}\b|\bENG-POL-\d{3}\b|\bHYP-DNA-\d{3}\b")
-    id_set = set(ids)
-    cited = set()
-    for f in glob.glob("openspec/changes/**/specs/**/*.md", recursive=True) + glob.glob("openspec/specs/**/*.md", recursive=True):
-        cited.update(reqid.findall(open(f).read()))
-    missing = cited - id_set
-    assert not missing, f"ReqIDs cited in specs but absent from matrix: {sorted(missing)}"
-    print(f"traceability ok: {len(ids)} ids, {len(cited)} cited")
 
 
 EXPECTED_CANDIDATES = {
@@ -202,7 +184,6 @@ def main():
     check_parse()
     check_schema_input_fixtures()
     check_status_schema()
-    check_traceability()
     check_tools_registry()
     check_prohibited_absent()
     check_hypotheses()

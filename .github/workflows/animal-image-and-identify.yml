@@ -97,10 +97,8 @@ jobs:
         run: |
           test -n "${{ needs.build-mitofinder.outputs.digest }}"
           echo "Using canonical image: ${{ needs.build-mitofinder.outputs.image }}@${{ needs.build-mitofinder.outputs.digest }}"
-      - name: Run static OpenSpec/schema gates
+      - name: Run static schema gates
         run: |
-          npm install -g @fission-ai/openspec@latest
-          openspec validate --changes
           python3 -m pip install --quiet pyyaml jsonschema
           python3 .github/scripts/check_schema_traceability.py
       - name: Run animal module tests
