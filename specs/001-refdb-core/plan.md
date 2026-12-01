@@ -1,10 +1,12 @@
 # Implementation Plan: F1a REFDB_CORE
 
-**Branch**: `001-refdb-core` | **Date**: 2026-08-13 | **Spec**: [spec.md](./spec.md)
+**Branch**: `001-refdb-core` | **Date**: 2026-08-13 | **Revised**: 2026-12-01 | **Spec**: [spec.md](./spec.md)
 
 **Input**: Feature specification from `specs/001-refdb-core/spec.md`
 
-**Plan Status**: BLOCKED — C2 architecture revision drafted; Gate P awaits review and listed preconditions
+**Design Status**: PASS — implementation planning accepted under Constitution v1.1 lightweight governance
+
+**Formal Release Status**: BLOCKED — explicit input and Owner-verification constraints remain below
 
 ## Summary
 
@@ -16,7 +18,7 @@ conventions; small version-pinned helpers implement deterministic manifest norma
 gate evaluation, reports, and release verification. Large assets stay outside Git and CI
 consumes a frozen mini fixture.
 
-The Plan must produce five Gate-P hard deliverables:
+The Plan defines five hard design deliverables:
 
 1. Candidate-level Gates 1–3 versus release-level Gate 4 contract and failure propagation.
 2. Separate animal mitochondrial, plant chloroplast, annotation, and sequence completeness contracts with deterministic disposition rules.
@@ -35,7 +37,7 @@ fungal pair with the in-scope *Panax ginseng / P. notoginseng* complete-plastome
 **Primary Dependencies**: nf-core modules where available; Entrez Direct for exact versioned
 `nuccore` retrieval; SeqKit, MITOS2, BLAST+, and MAFFT as proposed in
 `reviews/toolchain-selection-draft.md`; every implementation process remains containerized
-and digest-pinned. Tool presence is not Gate P approval.
+and digest-pinned. Tool presence does not substitute for implementation and verification evidence.
 
 **Storage**: Versioned filesystem products with deterministic `CONTENT-MANIFEST.json`,
 separate `RUN-PROVENANCE.json`, checksums, and atomic same-filesystem publication; large
@@ -70,14 +72,14 @@ them rather than duplicating their normative details:
 | Sample-entrypoint conflict | `contracts/accession-manifest.md` | `REFDB_CORE` named entrypoint and conditional inputs defined |
 | Timestamp/checksum conflict | `contracts/reproducibility.md` | deterministic content manifest split from run provenance |
 | Missing frozen NCBI input contract | `contracts/accession-manifest.md` | discovery/build boundary and accession TSV schema defined |
-| Gates 1/3/4 not executable | `contracts/accession-manifest.md`, `contracts/gate-and-disposition.md` | algorithms and required parameter profiles defined; numeric Gate-3 calibration remains a Gate P blocker |
+| Gates 1/3/4 not executable | `contracts/accession-manifest.md`, `contracts/gate-and-disposition.md` | algorithms and required parameter profiles defined; numeric Gate-3 calibration remains an execution constraint for dependent tests |
 | IR-lacking/reduced plastome misclassification | `contracts/gate-and-disposition.md`, `data-model.md` | profile moved to origin/candidate level; `IRLC_PLASTOME` added |
 | Product/mini/SOP contract too thin | `contracts/release-products.md`, `contracts/mini-and-operations.md` | directory, publication, barcode, fixture budget, and SOP checks defined |
 | Source-tier policy incomplete | `contracts/accession-manifest.md`, `contracts/release-products.md` | RefSeq-only core plus Owner-approved curated-GenBank extension; same Gates 1–3 and curator review |
 
 ## Constitution Check
 
-*GATE: Gate S PASS; Gate P BLOCKED pending the separate C2 Plan revalidation and preconditions below.*
+*Constitution v1.1 lightweight lifecycle: specification and design are approved for implementation; no separate Gate I review is required.*
 
 - PASS: Spec Kit remains the single governance control plane.
 - PASS: Plan defines HOW without adding requirements or changing Scope.
@@ -89,8 +91,7 @@ them rather than duplicating their normative details:
 - PASS: DEC-001a, DEC-001b, and DEC-007 are honored.
 - PASS: Reference-data acquisition no longer depends on the sample FASTQ/samplesheet entrypoint.
 - PASS: Release-content reproducibility excludes runtime timestamps by contract.
-- Gate P remains BLOCKED pending deferred D1 authoritative verification, the C2
-  parameter/profile assets, and technical evidence; D1 does not block implementation start.
+- PASS: Implementation and offline tests may proceed; unresolved inputs block only their dependent executions and formal publication.
 
 ## Requirement Mapping
 
@@ -113,6 +114,9 @@ them rather than duplicating their normative details:
 ```text
 specs/001-refdb-core/
 ├── spec.md
+├── plan.md
+├── tasks.md
+├── quickstart.md
 ├── checklists/requirements.md
 ├── golden-diagnostic-pairs.md
 ├── pharmacopoeia-scope.md
@@ -141,7 +145,6 @@ specs/001-refdb-core/
 │   ├── reproducibility.md
 │   ├── mini-and-operations.md
 │   └── release-products.md
-└── quickstart.md
 ```
 
 ### Source Code (repository root)
@@ -216,19 +219,23 @@ No reference database is committed; only schemas, profiles, and small fixtures a
 - Automatic diagnostic-pair discovery was rejected because it belongs to F1c and would silently expand Scope.
 - SRA and HiFi acquisition were rejected for F1a because they belong to F1b/v2 and would violate the approved boundaries.
 
-## Gate P Preconditions
+## Execution and Release Constraints
 
-Gate P cannot pass until (fail-closed status):
+These are targeted constraints, not a reason to recreate a multi-document Gate P review:
 
-1. **DEFERRED** — D1 pharmacopoeia verification is deferred by Owner. The package remains
-   provisional and formal `v1.0.0` publication is blocked until manual verification.
-2. **BLOCKED** — A frozen versioned accession manifest is supplied, schema-valid, and reviewed; live
-   discovery is not accepted as a release input.
-3. **BLOCKED** — The taxonomy archive, completeness/profile assets, barcode profile, Gate-3 numeric
-   parameter profile, Gate-4 parser/flank profile, mini fixture, and their checksums are fixed.
-4. **PASS** — `GENBANK_COMPLETE_CURATED` is Owner-approved as the v1 extension tier; its same Gates 1–3
-   and curator-review admission rule is recorded, while core remains `REFSEQ_COMPLETE`-only.
-5. **BLOCKED** — Exact tools, builds, containers, and custom-runtime digests are approved, and a
-   representative container smoke test is PASS; operational Docker failure remains BLOCKED.
-6. **BLOCKED** — The C2 contracts and all five original hard deliverables receive independent review with
-   zero unresolved critical findings.
+1. **DEFERRED** — D1 pharmacopoeia verification blocks formal `v1.0.0` publication only. Until it is
+   complete, a candidate release MUST use `v1.0.0-rc`; implementation and mini testing may proceed.
+2. **PASS** — The frozen accession manifest contains 79 candidate records and 15 explicit gaps; live
+   discovery is not accepted as a release input. Evidence: `reviews/evidence/merged-accession-query-2026-08-23.md`.
+3. **BLOCKED** — Execution requiring taxonomy normalization must use one reconciled, content-addressed
+   taxonomy archive. The approved archive hash and newly observed download hash currently differ; no
+   implementation may silently select one. Independent parser, schema, and offline fixture work may proceed.
+4. **PASS** — The fixed parameter/profile inventory and mini-fixture checksums are recorded in
+   `reviews/evidence/final-toolchain-profile-2026-08-23.md` and `reviews/evidence/mini-fixture-2026-08-23.md`.
+5. **PASS** — `GENBANK_COMPLETE_CURATED` is Owner-approved for extension only; core remains
+   `REFSEQ_COMPLETE`-only.
+6. **PASS** — The host toolchain and representative Docker smoke test are recorded in
+   `docs/governance/toolchain.yml` and `reviews/evidence/docker-owner-validation-2026-08-23.md`.
+
+Implementation status and verification are tracked only in `tasks.md`; executable acceptance lives in
+`quickstart.md`. Do not copy evolving task or Gate status into additional review documents.

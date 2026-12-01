@@ -1,18 +1,17 @@
 # F1a REFDB_CORE Quickstart Validation
 
-This is a validation guide for the approved Plan, not an implementation script.
+This is the authoritative executable acceptance guide for F1a under Constitution v1.1, not an implementation script. Task status belongs in `tasks.md`; no separate Gate I, Converge, or repeated status checklist is required.
 
 ## Prerequisites
 
 - Repository toolchain from `docs/governance/toolchain.yml`.
-- Approved mini fixture under `assets/refdb/mini/`.
+- Approved mini fixture currently stored under `specs/001-refdb-core/assets/mini/`; T001 moves it
+  into the runtime layout `assets/refdb/mini/` without changing its content checksums.
 - Frozen accession manifest and versioned taxonomy/profile assets required by
-  `contracts/accession-manifest.md`.
-- Owner verification of the 2025 Volume-I pharmacopoeia package and explicit decisions for
-  unresolved/open-group taxonomy records before Gate P. All five diagnostic-pair citations
-  are complete and recorded in the machine-readable relation manifest. The Owner approved
-  the C3 pair replacement and Gate S re-passed on 2026-08-13; Gate P remains blocked by the
-  independent Plan and pharmacopoeia preconditions.
+  `contracts/accession-manifest.md`. Taxonomy-dependent validation remains BLOCKED until the two
+  recorded archive hashes are reconciled; unrelated offline implementation and tests may proceed.
+- Owner verification of the 2025 Volume-I pharmacopoeia package remains required only for formal
+  `v1.0.0` publication. Pre-verification candidates MUST use `v1.0.0-rc`.
 - Docker or another approved container profile.
 
 ## Validation sequence

@@ -82,8 +82,8 @@ hits, panel checksum, and parameter-profile version.
 
 The parameter profile MUST define, with no implicit defaults: minimum query coverage,
 minimum identity, eligible taxonomic ranks, best-hit tie/margin rule, low-complexity policy,
-and `QUARANTINE` versus `REJECTED` boundaries. Gate P remains `BLOCKED` until those numeric
-values pass positive, close-relative, mislabelled, contaminant, and no-hit fixtures. Tool
+and `QUARANTINE` versus `REJECTED` boundaries. Gate 3 execution remains `BLOCKED` until those
+numeric values pass positive, close-relative, mislabelled, contaminant, and no-hit fixtures. Tool
 availability alone cannot approve a threshold.
 
 - expected-taxid concordance with no disqualifying competitor may PASS;
@@ -112,13 +112,14 @@ records using a pinned parameter profile.
   alignment are non-evaluable and cannot prove distinction.
 - At least one evaluable fixed SNP/indel is PASS. Zero is FAIL and blocks publication.
 
-The alignment/parser profile, flank value, fixtures, and custom runtime digest are Gate P
-preconditions. Relationship DOI evidence cannot substitute for this release computation.
+The alignment/parser profile, flank value, fixtures, and custom runtime digest must be fixed
+before Gate 4 execution. Relationship DOI evidence cannot substitute for this release computation.
 
 ## Release-level propagation
 
-- Any `FAIL`, unapproved curator mapping, contradictory/malformed origin mapping, or
-  non-Owner-verified pharmacopoeia input prevents release publication and yields `BLOCKED`.
+- Any `FAIL`, unapproved curator mapping, or contradictory/malformed origin mapping prevents
+  release publication and yields `BLOCKED`. Non-Owner-verified pharmacopoeia input prevents formal
+  `v1.0.0` publication only; a pre-verification `v1.0.0-rc` remains explicitly provisional.
 - An Owner-approved `UNRESOLVED_NAME` or `UNRESOLVED_GROUP` input is a declared coverage
   gap, not an implementation failure. It MUST appear once as `unresolved` in the gap report,
   MUST NOT count as covered, and does not by itself block publication.

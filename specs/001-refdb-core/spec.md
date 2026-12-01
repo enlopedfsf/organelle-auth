@@ -4,7 +4,7 @@
 
 **Created**: 2026-08-12
 
-**Status**: PASS — Gate S re-passed 2026-08-13 after Owner-approved C3 diagnostic-fixture replacement
+**Status**: PASS — requirements approved; historical Gate S re-passed 2026-08-13 after the Owner-approved C3 diagnostic-fixture replacement
 
 **Input**: User description: Establish a governed organelle-genome reference-library builder and produce the first complete release (`refdb v1.0.0`) for herbal-material authentication.
 
@@ -97,7 +97,7 @@ As a reference-library operator, I need documented periodic-sync, demand-driven 
 - **REQ-009**: The system MUST export approved barcode-region slices as a separately identified product without changing the primary full-genome records.
 - **REQ-010**: The system MUST generate a CI-sized mini library from approved mini inputs and document its relationship to the full release.
 - **REQ-011**: The system MUST provide an SOP covering periodic synchronization, demand-driven intake, and correction workflows, including review, evidence, disposition, and immutable-release rules.
-- **REQ-012**: The system MUST generate a gold-standard regression set whose diagnostic pairs are supplied or approved by the Owner before Gate S; the set MUST be executable against each candidate release.
+- **REQ-012**: The system MUST generate a gold-standard regression set whose diagnostic pairs are supplied or approved by the Owner before requirements approval; the set MUST be executable against each candidate release.
 - **REQ-013**: A release MUST be reproducible from the same pinned inputs, parameters, and toolchain, with content checksums recorded in the MANIFEST.
 - **REQ-014**: The system MUST fail or mark BLOCKED on unavailable sources, malformed inputs, unresolved taxonomy conflicts, insufficient disk space, checksum/parser/tool failures, or failed quality gates, and MUST NOT silently skip records or publish a degraded release.
 - **REQ-015**: The system MUST emit auditable reports for retained, rejected, quarantined, missing, unresolved, and regression-failing records.
@@ -130,7 +130,7 @@ As a reference-library operator, I need documented periodic-sync, demand-driven 
 
 ## Assumptions
 
-- The Owner will provide or approve the initial diagnostic-pair list before Gate S.
+- The Owner will provide or approve the initial diagnostic-pair list before requirements approval.
 - Each Owner-approved diagnostic pair will include at least one published evidence source supporting its expected distinction.
 - The Owner will provide or approve the pharmacopoeia-origin taxon mapping used for the first gap report.
 - NCBI records and metadata are accessed through a reproducible, pinned input manifest; the manifest includes the NCBI Taxonomy version or date snapshot used for normalization, and credentials and network availability are operational prerequisites.

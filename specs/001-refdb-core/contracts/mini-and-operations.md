@@ -15,7 +15,7 @@ rule, and whether absence blocks only that slice or the whole barcode product.
 - Unless a future approved profile marks a locus release-critical, a missing locus blocks
   that slice only and does not remove an otherwise admitted full-genome reference.
 
-The concrete locus-profile asset remains a Gate P input; implementation cannot choose loci
+The concrete locus-profile asset is a required execution input; implementation cannot choose loci
 from tool defaults.
 
 ## Mini fixture
