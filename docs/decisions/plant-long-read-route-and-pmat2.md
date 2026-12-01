@@ -20,4 +20,4 @@ M3 需要在任何 CycloneSEQ 转移决策前做长读长试点。早期假设 P
 
 ## 影响
 
-`docs/specs/plant-long-read-analysis.md` 与 `registries/tools.yaml` 中 PMAT2 层级保持 EXPERIMENTAL 标记留痕；路由与准入不再讨论 PMAT2 修复。
+`registries/tools.yaml` 将 `pmat2` 移入 `retired` 并标记 `disposition: DROP`（验证记录见 `docs/evidence/pmat2-pilot/VALIDATION-pmat2-fix-or-drop.md`，早期 ONT 试点记录保留在 `docs/evidence/pmat2-pilot/VALIDATION-plant-lr.md`）；植物长读长 experimental 与 production policy 中 `pmat2_comparator.enabled` 均为 `false`；`docs/specs/plant-long-read-analysis.md` 与 `docs/specs/asset-tool-and-policy.md` 已同步留痕，路由与准入不再投入 PMAT2 修复。

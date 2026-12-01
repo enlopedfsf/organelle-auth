@@ -3,6 +3,7 @@
 # 语义区分（重要）：
 #   PROHIBITED = 当前有明确科学理由禁用（见各条 reason）；须满足 re_evaluation_trigger 才可重新评估。
 #   DEFERRED   = 暂无条件评估；证据/资源到位即可激活，无需"解禁"科学理由。
+#   RETIRED    = 曾进入实验评估但因工程/包不可用等原因终止（如 DROP）；重新准入须单独发起变更。
 #
 # 当 container_digest 或 validation_record 为 null 时，production profile 拒绝使用该工具（§8.2 / asset-tool-and-policy 规范域）。
 # 这里的初始等级是开发起点，不是最终 SOP 批准结论（§8.3）。
@@ -80,15 +81,6 @@ candidates:
     container_digest: null
     validation_record: "runs/output/animal-lr-recruitment-diagnostics/VALIDATION-animal-lr.md"
     notes: "MIT license verified from the installed raven-assembler package. Comparator-only admission for animal ONT M3; outputs cannot enter IDENTIFY or DECISION and a circular contig cannot bypass the project topology evidence gate. The dedicated flat Mamba runtime is /home/iris-hp/miniconda3/envs/raven-assembler; the unrelated Python package named raven in base is prohibited from this analysis."
-  - tool_id: pmat2
-    role: 长读长 organelle 候选组装
-    version: 2.1.5
-    admission_status: EXPERIMENTAL
-    supported_platforms: [cycloneseq, ont]
-    project_validated_platforms: []
-    container_digest: null
-    validation_record: "docs/evidence/pmat2-pilot/VALIDATION-plant-lr.md"
-    notes: "ONT-only M3 pilot record: PMAT2 comparator exit 127 / unavailable, no biological assembly result; container digest remains null and admission stays EXPERIMENTAL. Flye carried the successful reference-first route; CycloneSEQ 适配待转移验证"
   - tool_id: racon
     role: 纯长读长候选一致性
     version: 1.4.20
@@ -141,6 +133,15 @@ candidates:
     container_digest: null
     validation_record: null
     notes: "不进入自动化 production"
+
+retired:
+  - tool_id: pmat2
+    role: 长读长 organelle 候选组装
+    version: 2.1.5
+    disposition: DROP
+    supported_platforms: [cycloneseq, ont]
+    validation_record: "docs/evidence/pmat2-pilot/VALIDATION-pmat2-fix-or-drop.md"
+    notes: "Single CI-authoritative repair attempt (GHA run 32575965200 / job 99722219310) failed during Docker build: conda package pmat2=2.1.5 does not exist. No executable preflight or biological comparator was run; Issue #10 closed. Earlier ONT M3 pilot exit 127 record preserved at docs/evidence/pmat2-pilot/VALIDATION-plant-lr.md. Re-entry requires a separate admission change."
 
 prohibited:
   - tool_id: medaka

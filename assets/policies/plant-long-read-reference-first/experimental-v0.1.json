@@ -55,7 +55,7 @@
         "deterministic": true
     },
     "pmat2_comparator": {
-        "enabled": true,
+        "enabled": false,
         "technology": "ont",
         "taxon_code": 0,
         "correction_mode": 0

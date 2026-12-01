@@ -132,7 +132,7 @@ workflow ORGANELLEAUTH {
     ch_id_animal_status = emit_a.status_json.filter { meta, status_json -> meta.analysis_mode == 'identify' }
     identify = IDENTIFY(ch_id_asm.mix(ch_id_animal_asm), ch_id_status.mix(ch_id_animal_status))
 
-    log.info "[organelleauth] M1/M2 short-read routes remain unchanged. M3 uses isolated reference-first recruitment -> Flye subset primary -> PMAT2 -p 0 comparator evidence; it never feeds IDENTIFY/DECISION."
+    log.info "[organelleauth] M1/M2 short-read routes remain unchanged. M3 uses isolated reference-first recruitment -> Flye subset primary (PMAT2 comparator disabled/DROP by default); it never feeds IDENTIFY/DECISION."
 
     emit:
     multiqc_report = channel.empty().toList()   // MultiQC wiring is out of scope

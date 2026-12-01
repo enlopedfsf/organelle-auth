@@ -100,13 +100,13 @@ Before each assembly path, the route SHALL emit machine-readable recruited yield
 
 ### Requirement: Subset assembly route matrix
 
-For an eligible recruited subset, the route SHALL run Flye as the primary assembly and SHALL run PMAT2 with whole-genome correction disabled (`-p 0`) only as an EXPERIMENTAL comparator on the same subset. Full-background PMAT2 SHALL be disabled by default and may run only when no adequate reference exists, a separately versioned high-coverage de novo eligibility policy passes, and the experimental strategy explicitly enables it (SCI-001, SCI-006, ENG-POL-001).
+For an eligible recruited subset, the route SHALL run Flye as the primary assembly. Per `DECISIONS.md` D4, PMAT2 (`-p 0`) is retired as `DROP` (package unavailable; recorded in `docs/evidence/pmat2-pilot/VALIDATION-pmat2-fix-or-drop.md`) and disabled by default (`pmat2_comparator.enabled = false`) in both experimental and production policies; if ever re-admitted by a separate change, PMAT2 with whole-genome correction disabled (`-p 0`) may run only as an `EXPERIMENTAL_COMPARATOR` on the same subset. Full-background PMAT2 SHALL remain disabled by default and may run only when no adequate reference exists, a separately versioned high-coverage de novo eligibility policy passes, and the experimental strategy explicitly enables it (SCI-001, SCI-006, ENG-POL-001).
 
 #### Scenario: Reference-first primary and comparator consume the same subset
 
 - **WHEN** the reference-first gate reports `ELIGIBLE_EXPERIMENTAL`
 - **THEN** Flye receives the recruited complete-read subset as the primary assembly input
-- **AND** PMAT2 `-p 0` receives the same subset and is labeled `EXPERIMENTAL_COMPARATOR`
+- **AND** PMAT2 `-p 0` is skipped with `COMPARATOR_DISABLED` while `pmat2_comparator.enabled` is `false` (or, if explicitly re-admitted and enabled, receives the same subset labeled `EXPERIMENTAL_COMPARATOR`)
 
 #### Scenario: Comparator failure cannot erase primary evidence
 

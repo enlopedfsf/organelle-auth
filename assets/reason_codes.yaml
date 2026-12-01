@@ -104,6 +104,11 @@ codes:
     stage: long_read_subset_assembly
     decision_semantics: NOT_APPLICABLE
     meaning: "Flye 目标 read 子集主组装失败或未产生非空 FASTA"
+  - code: COMPARATOR_DISABLED
+    category: warn
+    stage: long_read_subset_comparator
+    decision_semantics: NOT_APPLICABLE
+    meaning: "PMAT2 -p 0 比较器已按 D4 决策终止（DROP）并在 policy 中禁用；跳过比较器运行，保留 Flye 主证据"
   - code: COMPARATOR_ASSEMBLY_FAILED
     category: warn
     stage: long_read_subset_comparator

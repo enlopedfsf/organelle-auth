@@ -28,7 +28,10 @@ process PMAT2_SUBSET_COMPARATOR {
         [ -n "\$PMAT_VERSION" ] || PMAT_VERSION=AVAILABLE_VERSION_UNKNOWN
     fi
     printf '%s\n%s\n' 'PMAT autoMito -i ${reads} -o ${meta.id}.pmat2-comparator ${pmatArgs}' "version=\$PMAT_VERSION" > \${PREFIX}.pmat2-comparator-command.txt
-    if [ '${pmat.enabled}' != 'true' ] || ! grep -q '"status": "ELIGIBLE_EXPERIMENTAL"' ${gate_status}; then
+    if [ '${pmat.enabled}' != 'true' ]; then
+        : > \${PREFIX}.pmat2-comparator.fasta
+        printf '{"stage":"long_read_subset_comparator","status":"INCONCLUSIVE","decision":"NOT_APPLICABLE","reason_codes":["COMPARATOR_DISABLED"],"role":"EXPERIMENTAL_COMPARATOR","correction_mode":0,"input_sha256":"%s","tool_version":"%s"}\n' "\$INPUT_SHA256" "\$PMAT_VERSION" > \${PREFIX}.pmat2-comparator-status.json
+    elif ! grep -q '"status": "ELIGIBLE_EXPERIMENTAL"' ${gate_status}; then
         : > \${PREFIX}.pmat2-comparator.fasta
         printf '{"stage":"long_read_subset_comparator","status":"INCONCLUSIVE","decision":"NOT_APPLICABLE","reason_codes":["TARGET_GATE_NOT_ELIGIBLE"],"role":"EXPERIMENTAL_COMPARATOR","correction_mode":0,"input_sha256":"%s","tool_version":"%s"}\n' "\$INPUT_SHA256" "\$PMAT_VERSION" > \${PREFIX}.pmat2-comparator-status.json
     else
