@@ -1,45 +1,35 @@
 <!--
   PR for organelle-auth (TCM organelle-genome authentication).
-  总方案 v1.1.1 §17.3 — every PR must answer the sections below.
-  Scientific-behavior changes require method-spec owner CROSS-review (not self-approval), §17.2.
+  Lightweight solo workflow (see AGENTS.md): every PR answers the sections below.
+  Scientific-behavior changes must be cross-reviewed against docs/specs/
+  and, if significant, recorded in DECISIONS.md.
 -->
 
-## OpenSpec change
+## What & why
 
-- **Change ID**: <!-- e.g. bootstrap-nfcore-repository -->
-- **Artifacts**: <!-- path/link to proposal / specs / design / tasks -->
+<!-- What does this PR change and why. Link issue if one exists. -->
 
-## Affected Requirement IDs
-
-<!-- List every SCI-/DATA-/ENG-POL-/TEST-/REL-/HYP- ID touched (see openspec/traceability.yaml). -->
-
--
-
-## Scientific behavior changed?
+## Behavior contract touched?
 
 - [ ] No — engineering / tooling / docs only
-- [ ] Yes — **method-spec owner cross-review REQUIRED**
+- [ ] Yes — `docs/specs/<domain>.md` updated in this PR and nf-test assertions updated
 
-<!-- If yes, summarize the scientific change and cite ReqIDs / method-spec section. -->
+<!-- If yes: which spec domain, and what changed. -->
 
 ## Tests
 
-- [ ] T0 static — `openspec validate`, schema, `nf-core pipelines lint`
-- [ ] T1–T3 added/updated (from M1 only)
-
-<!-- List nf-test IDs / scenarios, or state why none. -->
+- [ ] `nf-test` passes locally (or CI equivalent)
+- [ ] T0 static gates pass (schema / registry / contract check)
 
 ## Validation evidence
 
-<!-- For scientific changes: validation protocol, dataset, orthogonal check.
-     For pure-engineering changes: state "n/a — no scientific behavior change". -->
+<!-- Scientific changes: dataset + orthogonal check, or a run record under
+     docs/evidence/ or runs/output/. Engineering changes: "n/a". -->
 
 ## Breaking change?
 
 - [ ] No
-- [ ] Yes — MAJOR / policy-reference version bumped + compatibility manifest updated
-
-<!-- If yes, describe migration impact. -->
+- [ ] Yes — schema/policy version bumped + compatibility manifest updated
 
 ## Rollback path
 

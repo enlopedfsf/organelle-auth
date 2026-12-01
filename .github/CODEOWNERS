@@ -10,8 +10,7 @@
 
 # Methods & policies (科学行为变化 — 需方法学负责人审阅)
 /docs/specification/        @enlopedfsf
-/openspec/specs/            @enlopedfsf
-/openspec/traceability.yaml @enlopedfsf
+/docs/specs/                @enlopedfsf
 
 # Reference schemas & registries (data contracts)
 /assets/schema_input.json   @enlopedfsf
@@ -30,5 +29,5 @@
 # GitHub Actions / CI / supply-chain security
 /.github/                   @enlopedfsf
 
-# Reports & documentation
+# Reports, evidence & documentation
 /docs/                      @enlopedfsf

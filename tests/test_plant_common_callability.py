@@ -26,11 +26,11 @@ def test_preregistered_depth_source_matches_archived_policy():
     preregistration = json.loads(
         (
             ROOT
-            / "openspec/changes/archive/2026-08-14-plant-common-callability/evidence/preregistration.json"
+            / "docs/evidence/plant-common-callability/evidence/preregistration.json"
         ).read_text()
     )
     policy = json.loads(
-        (ROOT / "openspec/changes/archive/2026-08-13-m4-hybrid-backbone-and-polish/evidence/evaluation-policy.json").read_text()
+        (ROOT / "docs/evidence/m4-hybrid-backbone-and-polish/evidence/evaluation-policy.json").read_text()
     )
     assert preregistration["callability"]["minimum_depth_source"] == (
         "evaluation_policy.alignment_filters.minimum_callable_depth"

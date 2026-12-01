@@ -36,7 +36,7 @@ process PMAT2_SUBSET_COMPARATOR {
         PMAT autoMito -i ${reads} -o \${PREFIX}.pmat2-comparator ${pmatArgs}
         RC=\$?
         set -e
-        CANDIDATE=\$(find \${PREFIX}.pmat2-comparator -type f -size +0c 2>/dev/null | grep -E '\.(fa|fasta|fna)\$' | head -n 1 || true)
+        CANDIDATE=\$(find \${PREFIX}.pmat2-comparator -type f -size +0c 2>/dev/null | grep -E '\\.(fa|fasta|fna)\$' | head -n 1 || true)
         if [ \$RC -eq 0 ] && [ -n "\$CANDIDATE" ]; then
             cp "\$CANDIDATE" \${PREFIX}.pmat2-comparator.fasta
             printf '{"stage":"long_read_subset_comparator","status":"PASS","decision":"NOT_APPLICABLE","reason_codes":[],"role":"EXPERIMENTAL_COMPARATOR","correction_mode":0,"input_sha256":"%s","tool_version":"%s"}\n' "\$INPUT_SHA256" "\$PMAT_VERSION" > \${PREFIX}.pmat2-comparator-status.json

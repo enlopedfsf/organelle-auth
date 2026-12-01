@@ -4,7 +4,7 @@ on:
   pull_request:
     paths:
       - ".github/workflows/m4-freeze.yml"
-      - "openspec/changes/m4-hybrid-backbone-and-polish/**"
+      - "docs/evidence/**"
       - "registries/tools.yaml"
       - "scripts/m4_*.py"
       - "tests/test_m4_*.py"
