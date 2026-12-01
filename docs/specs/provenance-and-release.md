@@ -27,7 +27,7 @@ Pipeline、method specification、reference pack、policy pack、Kraken DB、val
 
 ### Requirement: 发布门禁与禁止无痕覆盖
 
-正式 release SHALL 仅在受保护的 release qualification workflow 通过且所有强制门禁满足后发布（REL-001）。release tag SHALL 能唯一解析 pipeline commit、OpenSpec baseline、container lock 与 compatibility manifest（REL-002）。科学行为发生变化时，release notes MUST 列出受影响 Requirement ID、policy/reference 版本与迁移影响（REL-003）。发现发布后科学性缺陷时，MUST 保留原 release、发布撤回或警示说明，并通过新版本修正；MUST NOT 无痕覆盖（REL-004）。
+正式 release SHALL 仅在受保护的 release qualification workflow 通过且所有强制门禁满足后发布（REL-001）。release tag SHALL 能唯一解析 pipeline commit、`docs/specs/` 基线（行为事实来源）、container lock 与 compatibility manifest（REL-002）。科学行为发生变化时，release notes MUST 列出受影响 Requirement ID、policy/reference 版本与迁移影响（REL-003）。发现发布后科学性缺陷时，MUST 保留原 release、发布撤回或警示说明，并通过新版本修正；MUST NOT 无痕覆盖（REL-004）。
 
 #### Scenario: 缺陷发布不可抹除
 
