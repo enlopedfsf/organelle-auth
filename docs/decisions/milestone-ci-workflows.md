@@ -8,11 +8,11 @@ for a pipeline outside the nf-core organisation.
 
 ## Active T0 gates (M0)
 
-| Workflow              | Purpose                                                                                      |
-| --------------------- | -------------------------------------------------------------------------------------------- |
-| `spec-and-schema.yml` | `openspec validate --changes` + JSON/YAML schema + Requirement traceability matrix integrity |
-| `linting.yml`         | `nf-core pipelines lint` + pre-commit/format + Markdown/link basics                          |
-| `template-check.yml`  | minimal template-structure self-check                                                        |
+| Workflow              | Purpose                                                                                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `spec-and-schema.yml` | JSON/YAML schema + registry/contract T0 静态门 + M3/M4 合同测试（原 OpenSpec validate 与追溯矩阵已随治理重组移除，见 DECISIONS.md D8） |
+| `linting.yml`         | `nf-core pipelines lint` + pre-commit/format + Markdown/link basics                                                                    |
+| `template-check.yml`  | minimal template-structure self-check                                                                                                  |
 
 ## nf-core standard scaffolding (retained for lint compliance; not M0 gates)
 
@@ -31,6 +31,9 @@ for a pipeline outside the nf-core organisation.
 
 ## Decision history
 
+- 2026-12 (PR #31, DECISIONS.md D8): OpenSpec 机器移除后，`spec-and-schema.yml` 改为
+  schema/registry/contract T0 静态门 + M3/M4 合同测试；`openspec validate` 与
+  Requirement 追溯矩阵检查随之退役（矩阵本身已删除，历史见 git）。
 - Initial plan (§12.7 literal): keep only 3 workflows, remove the rest.
 - Adopted (Option K): removing nf-core standard workflows makes `nf-core pipelines lint`
   fail (it requires them), conflicting with the M0 acceptance "passes nf-core lint".
